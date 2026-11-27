@@ -55,12 +55,10 @@ Vëzhgimi: kaloi në mjedisin lokal. Katër klikimet nisën një kërkesë dhe n
 
 ## Çfarë mbetet për përmirësim
 
-Duhet të konfigurohen privatisht Neon dhe GitHub OAuth sipas README, pastaj të ekzekutohet `schema-java09.sql` pas dy skemave të mëparshme. Duhet të përsëriten tri provat me aplikacionin real, të shihet rreshti në Neon dhe të përditësohet ky raport me rezultatet. Demonstrimi me kolegun dhe parashikimi i tij për një ID tjetër nuk janë kryer gjatë kësaj pune.
+Në verifikimin e Javës 9, tri provat me aplikacionin e lidhur me Neon dhe GitHub OAuth nuk u kryen. Ruajtja e preferimeve u verifikua vetëm në PostgreSQL lokal. Demonstrimi me kolegun dhe parashikimi i tij për një ID tjetër nuk janë kryer gjatë kësaj pune.
 
 Ruajtjet në këtë pamje kryhen një nga një, që rikthimi i një gabimi të mos fshijë ndryshimin e një kërkese tjetër. Heqja e preferimeve dhe sinkronizimi automatik mes disa tab-eve janë zgjerime të ardhshme; tab-i tjetër merr gjendjen e re me rifreskim. Preferimet nuk ruhen te kopja publike offline. API-ja publike e udhëtimeve mbetet pa këto të dhëna personale.
 
-Push-i ruan kodin dhe raportin. Issue-ja për Javën 9 dhe leximi i përgjigjes së botit janë hapa të veçantë. Gjatë kësaj pune nuk është krijuar Issue dhe nuk pretendohet rezultat 2/2 ose notë. Kontrolli teknik i botit nuk provon tri sjelljet.
-
 ## Ndihma nga AI (Artificial Intelligence)
 
-AI lexoi projektin dhe modelin zyrtar, shkroi migrimin, komponentin, funksionet e serverit, integrimin dhe këtë raport. Gjithashtu kreu build/lint dhe provat lokale me PostgreSQL e shfletues me përdorues fiktivë. Hyrja reale me GitHub, konfigurimi Neon, demonstrimi personal dhe kontrolli me kolegun nuk janë kryer nga studentja gjatë kësaj pune. Studentja duhet ta provojë dhe ta shpjegojë zgjidhjen në klasë, përfshirë pse ylli optimist nuk vërteton ruajtje.
+AI lexoi projektin dhe modelin zyrtar, shkroi migrimin, komponentin, funksionet e serverit, integrimin dhe këtë raport. Gjithashtu kreu build/lint dhe provat lokale me PostgreSQL e shfletues me përdorues fiktivë. Hyrja reale me GitHub, konfigurimi Neon, demonstrimi personal dhe kontrolli me kolegun nuk janë kryer nga studentja gjatë verifikimit të Javës 9.

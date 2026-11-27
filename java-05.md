@@ -39,7 +39,7 @@ Dërgova drejtpërdrejt një formular te veprimi i serverit pa sesion, me ID 1 d
 
 ## Çfarë mbetet
 
-Duhet të konfigurohen Neon dhe GitHub OAuth App, të ekzekutohen dy skedarët SQL sipas radhës dhe të vendosen `DATABASE_URL`, `GITHUB_ID`, `GITHUB_SECRET`, `NEXTAUTH_SECRET` dhe `NEXTAUTH_URL` në `aplikacioni/.env.local`. Pastaj duhen bërë hyrja reale, caktimi i pronarit, tri provat e ushtrimit dhe prova në 375 px me një koleg. Raporti duhet të përditësohet me rezultatet reale. Push-i i kodit është i veçantë nga dorëzimi me Issue; përgjigjja automatike e Javës 5 nuk është lexuar gjatë kësaj pune.
+Në verifikimin e Javës 5, Neon dhe GitHub OAuth nuk ishin konfiguruar. Hyrja reale, caktimi i pronarit, tri provat e ushtrimit dhe prova në 375 px me një koleg nuk u verifikuan në atë mjedis.
 
 ## Ndihma nga AI
 

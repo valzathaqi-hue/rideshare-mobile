@@ -51,7 +51,7 @@ Vëzhgimi: përgjigjja e re u shënua `network` dhe kopja e ardhshme përmbante 
 
 ## Çfarë mbetet
 
-Duhet të lidhet Neon sipas README-së dhe të bëhen tri provat reale në shfletues, përfshirë rifreskimin pa internet, kohën e kopjes dhe përditësimin nga SQL Editor. Pastaj ky raport duhet të përditësohet me rezultatet reale. Push-i ruan kodin; dorëzimi me Issue dhe leximi i përgjigjes së GitHub-it bëhen veçmas.
+Në verifikimin e Javës 6 nuk u kryen tri provat me Neon real në shfletues: rifreskimi pa internet, kontrolli i kohës së kopjes dhe përditësimi nga SQL Editor.
 
 ## Ndihma nga AI
 

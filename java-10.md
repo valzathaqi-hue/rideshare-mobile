@@ -18,7 +18,7 @@ Për kontrollin teknik përdora udhëtimet fiktive ID **2** dhe ID **1**, secili
 
 Provat i automatizova me ndihmën e AI në një mjedis të përkohshëm, jashtë repository-t. Përdora komponentin real React, trajtuesit realë GET/POST, funksionet e projektit dhe migrimin SQL kundër PostgreSQL lokal PGlite. Hyrjen GitHub e zëvendësova me identitete fiktive të izoluara për secilën kërkesë HTTP; Neon-in e zëvendësova me motorin lokal. Pra, këto janë prova të automatizuara lokale, **jo prova të përfunduara me Neon dhe dy llogari reale GitHub**.
 
-Në dosjen e projektit ende nuk kam `.env.local` të konfiguruar. Më mbetet t'i përsëris provat në aplikacionin e plotë pasi të lidh Neon dhe OAuth. Nuk kam publikuar koordinata, kredenciale, cookie reale ose të dhëna personale.
+Gjatë tri provave lokale, `.env.local` nuk ishte konfiguruar. Në kontrollin shtesë të 27 nëntorit 2026 u konfirmua lidhja reale me Neon, u krijuan tabelat `udhetimet`, `profilet`, `preferimet` dhe `kerkesat`, dhe `GET /api/udhetimet` ktheu 200 me tri udhëtime fiktive. Faqja kryesore i shfaqi udhëtimet pa gabim databaze. Kërkesa, pranimi dhe rilidhja me dy llogari reale nuk janë verifikuar ende në Neon. Nuk janë publikuar koordinata, kredenciale ose cookie reale.
 
 ## Provat që bëra
 
@@ -63,11 +63,11 @@ Në serverin real Next.js production provova API-në pa sesion, me një sekret s
 
 ## Prova me kolegun
 
-Nuk e kam kryer ende demonstrimin me kolegun. Për një hyrje tjetër kam përgatitur rastin me 0 vende dhe një kërkesë në pritje. Parashikimi im është që pranimi të refuzohet, statusi të mos bëhet i pranuar dhe vendet të mos bëhen negative. Kontrolli lokal e konfirmoi këtë; rregullin e shpjegoj te kushti `u.vende <= 0` në `prano_kerkesen`. Më mbetet ta përsëris dhe ta shpjegoj personalisht me kolegun, me një vlerë që e zgjedh ai.
+Nuk e kam kryer ende demonstrimin me kolegun. Për një hyrje tjetër kam përgatitur rastin me 0 vende dhe një kërkesë në pritje. Parashikimi im është që pranimi të refuzohet, statusi të mos bëhet i pranuar dhe vendet të mos bëhen negative. Kontrolli lokal e konfirmoi këtë; rregullin e shpjegon kushti `u.vende <= 0` në `prano_kerkesen`.
 
 ## Çfarë mbetet për përmirësim
 
-Duhet të konfiguroj privatisht Neon dhe GitHub OAuth, të ekzekutoj migrimin pas `schema.sql` e `schema-java05.sql`, dhe t'i caktoj profilit të shoferit rolin dhe pronësinë e udhëtimeve fiktive të provës. Pastaj duhet t'i përsëris tri provat me dy sesione reale dhe ta përditësoj raportin me vëzhgimet nga Neon.
+Lidhja me Neon dhe migrimet fillestare janë verifikuar. Autentikimi real, caktimi i rolit dhe pronësisë së shoferit, si dhe tri provat me dy sesione reale mbeten të paverifikuara në Neon. Mbështetja e shtuar për Neon Auth aktivizohet vetëm me konfigurimin përkatës; hyrja ekzistuese me GitHub mbetet alternativë.
 
 Përditësimin e kam periodik, jo në kohë reale me WebSocket. Një ndryshim nga përdoruesi tjetër mund të presë rreth 5 sekonda plus kohën e rrjetit. Lista kryesore nuk ka timer; sinkronizimi i kësaj jave është te detajet e udhëtimit. Nuk kam përfshirë refuzimin/anulimin e kërkesës, pagesa ose dërgimin e vendtakimit lokal te shoferi. Numrin e vendeve në të dhënat e provës duhet ta përgatis përpara skenarit, pa prekur udhëtime reale ose duke rikthyer vende mbi kërkesa tashmë të pranuara.
 
@@ -75,8 +75,4 @@ Një timer që lexon çdo 5 sekonda nuk garanton rezervim të saktë: ai vetëm 
 
 ## Ndihma nga AI (Artificial Intelligence – inteligjencë artificiale)
 
-Përdora AI për të analizuar projektin, për të shkruar migrimin, funksionet e serverit, komponentin e sinkronizimit dhe këtë raport, si dhe për të përgatitur e ekzekutuar testet automatike lokale. E kam dalluar në raport kontrollin e automatizuar nga demonstrimi personal që nuk e kam kryer ende. Më mbetet ta provoj vetë me Neon dhe dy llogari reale dhe të jem në gjendje ta shpjegoj e ta ndryshoj kodin në klasë.
-
-## Pas dorëzimit të parë — përditëso më vonë
-
-Ende nuk kam hapur Issue për Javën 10 dhe nuk kam marrë përgjigjen e botit. Pas dorëzimit do të shtoj linkun e Issue-t, commit-in e kontrolluar dhe rezultatin e çdo kontrolli. Push-i nuk është dorëzim në lëndë; 2/2 teknikisht nuk provon tri rastet e sinkronizimit.
+Përdora AI për të analizuar projektin, për të shkruar migrimin, funksionet e serverit, komponentin e sinkronizimit dhe këtë raport, si dhe për të përgatitur e ekzekutuar testet automatike lokale. E kam dalluar në raport kontrollin e automatizuar nga demonstrimi personal që nuk e kam kryer ende. AI ndihmoi edhe në konfigurimin dhe verifikimin teknik të lidhjes reale me Neon.

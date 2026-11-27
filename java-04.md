@@ -31,7 +31,7 @@ Nisa versionin production lokalisht pa `DATABASE_URL` dhe kontrollova përgjigje
 
 ## Çfarë mbetet për përmirësim
 
-Kodi përfundoi me sukses kontrollet `npm run lint` dhe `npm run build`. Duhet të krijohet/lidhet Neon, të ekzekutohet `schema.sql` në databazën përkatëse dhe të vendoset lidhja private në `aplikacioni/.env.local`. Pastaj duhen bërë provat 1 dhe 2, rikthimi i lidhjes në provën 3, si dhe kontrolli në 375 px dhe me një koleg. Ky raport duhet të përditësohet me ato rezultate reale para demonstrimit si punë plotësisht funksionale.
+Kodi përfundoi me sukses kontrollet `npm run lint` dhe `npm run build`. Në verifikimin e Javës 4, Neon nuk ishte konfiguruar. Provat 1 dhe 2, rikthimi i lidhjes në provën 3, si dhe kontrolli në 375 px dhe me një koleg nuk u kryen në atë mjedis.
 
 ## Ndihma nga AI (Artificial Intelligence – inteligjencë artificiale)
 

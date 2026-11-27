@@ -15,7 +15,7 @@ Për provën me llogaritë e mia të testimit:
 
 E lexoj gjendjen personale në `GET /api/udhetimet/{id}/gjendja`; në të njëjtën rrugë dërgoj POST me `veprimi: "kerko"` ose `veprimi: "prano"` dhe `kerkesaId`. Identitetin nuk e dërgoj nga telefoni: e merr serveri nga sesioni. Lidhjen e vjetër `/udhetimi/{id}/kerkesa` e ridrejtoj te detajet, pa krijuar kërkesë përmes GET-it.
 
-Te [java-10.md](java-10.md) dokumentova tri provat lokale dhe kufizimin: ende duhet t'i përsëris me Neon e OAuth real. Për dorëzim përdor linkun kryesor të repository-t dhe zgjedh Java 10; pas krijimit të Issue-t lexoj përgjigjen e botit.
+Te [java-10.md](java-10.md) dokumentohen tri provat lokale dhe kufizimet e verifikimit. Lidhja me Neon dhe leximi publik i udhëtimeve u verifikuan më 27 nëntor 2026; tri skenarët me dy llogari reale ende nuk janë verifikuar në Neon.
 
 ## Java 9 · Udhëtimet e preferuara
 
@@ -26,19 +26,19 @@ Në listë, përdoruesi i kyçur mund të ruajë një udhëtim personalisht. Yll
 3. Për një refuzim të kontrolluar, shto privatisht `PREFERIME_REFUZO_PROVEN=1` te `aplikacioni/.env.local` dhe rinis **npm run dev**. Provo një udhëtim të paruajtur; ylli dhe numri duhet të rikthehen. Hiqe flamurin, rinis dhe provo sërish. Ky flamur funksionon vetëm në zhvillim, pas kontrollit të sesionit dhe para shkrimit në databazë.
 4. Provo klikime të shpejta dhe përsërit të njëjtën ruajtje. Në Neon duhet të ketë vetëm një rresht për çiftin përdorues–udhëtim. Një llogari tjetër duhet të lexojë preferimet e veta.
 
-Raporti [java-09.md](java-09.md) dallon kontrollet e kaluara me PostgreSQL lokal nga provat që mbeten me Neon dhe OAuth real. Heqja e preferimeve nuk është përfshirë. Për dorëzim përdor linkun kryesor të repository-t dhe zgjidh Java 9; Push-i nuk hap Issue.
+Raporti [java-09.md](java-09.md) dallon kontrollet e kaluara me PostgreSQL lokal nga provat me Neon dhe OAuth real. Heqja e preferimeve nuk është përfshirë.
 
 ## Java 8 · Vendtakimi në telefon
 
 Te detajet e udhëtimit mund të shkruash vendtakimin dhe ta konfirmosh lokalisht. Butoni **Përdor vendndodhjen time** kërkon leje vetëm pas klikimit dhe shfaq saktësinë ose arsyen e dështimit. Fusha manuale mbetet aktive. Vendtakimi nuk i dërgohet shoferit dhe humbet pas rifreskimit.
 
-Për provë pa Neon ose hyrje, hap **/java-08-test**. Kjo faqe përdor të njëjtin komponent si detajet, me udhëtim fiktiv. Konfigurimi `mobile-week08.json` gjendet në rrënjë. Raporti [java-08.md](java-08.md) dokumenton kontrollet me vendndodhje të simuluar dhe kufizimet. Provat lokale nuk janë raportet e botit: pas Push-it, dorëzo linkun kryesor të repository-t në formularin e Javës 8 dhe lexo të dy komentet në Issue.
+Për provë pa Neon ose hyrje, hap **/java-08-test**. Kjo faqe përdor të njëjtin komponent si detajet, me udhëtim fiktiv. Konfigurimi `mobile-week08.json` gjendet në rrënjë. Raporti [java-08.md](java-08.md) dokumenton kontrollet me vendndodhje të simuluar dhe kufizimet.
 
 ## Java 7 · Provo, korrigjo dhe shpjego
 
 Rasti i zgjedhur është **Rasti 3 · Klikim apo rezervim**, me kodin personal **P7-904**. Në detajet e udhëtimit, lidhja tani thotë **Provo kërkesën · simulim** dhe shpjegon përpara klikimit se nuk rezervohet vend ose njoftohet shoferi. Kontrolli për zero vende mbetet aktiv.
 
-Raporti [java-07.md](java-07.md) përmban dy problemet, korrigjimin, lidhjet Para/Pas dhe rezultatet e kontrolleve. Lint, build dhe kontrollet e izoluara kaluan. Provat HTTP të rrjedhës u bllokuan nga mungesa e konfigurimit Neon; provat reale në shfletues dhe pjesët personale të ushtrimit mbeten për përfundim. Push-i nuk e zëvendëson dorëzimin me Issue.
+Raporti [java-07.md](java-07.md) përmban dy problemet, korrigjimin, lidhjet Para/Pas dhe rezultatet e kontrolleve. Lint, build dhe kontrollet e izoluara kaluan. Gjatë kontrollit të asaj jave, provat HTTP të rrjedhës u bllokuan nga mungesa e konfigurimit Neon; provat reale në shfletues dhe demonstrimi personal nuk u kryen.
 
 ## Nisja e aplikacionit
 
@@ -168,4 +168,4 @@ Tri provat e Javës 4:
 2. Vetëm te `lexoUdhetimet` në `src/lib/udhetimet.ts`, ndrysho përkohësisht `FROM udhetimet ORDER BY id` në `FROM udhetimet WHERE false ORDER BY id`. Rifresko: duhet të shfaqet “Nuk ka udhëtime për momentin.” Hiqe `WHERE false` pas provës. Mos fshi rreshta nga databaza.
 3. Riemërto përkohësisht `DATABASE_URL` në `.env.local` dhe rinis serverin: duhet të shfaqet “Nuk u lidhëm me databazën. Provo përsëri.” Rikthe emrin, rinis dhe provo sërish.
 
-Shëno rezultatet reale te `java-04.md`. Mos përfshi lidhjen private ose pamje të saj.
+Rezultatet e verifikimit të Javës 4 dokumentohen te `java-04.md`.

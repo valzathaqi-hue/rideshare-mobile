@@ -53,11 +53,11 @@ Vëzhgimi: komponenti lexon vetëm `position.coords.accuracy`; nuk ruan gjerësi
 
 Zgjedhja mbahet vetëm në kujtesën e komponentit dhe humbet pas rifreskimit ose largimit. Dritoni nuk e merr, sepse nuk ka dërgim ose lexim të vendtakimit nga serveri. Ruajtja dhe ndarja me shoferin janë punë e ardhshme.
 
-Detajet reale vazhdojnë të kërkojnë konfigurimin Neon të javëve të kaluara; faqja e provës funksionon pa të. Mbetet demonstrimi personal në telefon, përfshirë dialogun real të lejes, dhe shpjegimi në klasë. Kontrollet lokale të tetë sjelljeve kaluan; kjo nuk është rezultat i botit të GitHub-it. Dorëzimi me Issue dhe leximi i dy komenteve të botit mbeten të veçanta nga Push-i.
+Në verifikimin e Javës 8, detajet reale kërkonin konfigurimin Neon të javëve të kaluara; faqja e provës funksiononte pa të. Demonstrimi personal në telefon, përfshirë dialogun real të lejes, dhe shpjegimi në klasë nuk u kryen. Kontrollet lokale të tetë sjelljeve kaluan.
 
 ## Ndihma nga AI (Artificial Intelligence – inteligjencë artificiale)
 
-AI lexoi udhëzimin dhe kontratën zyrtare, shkroi komponentin, e integroi në projekt, përgatiti faqen e testimit dhe këtë raport, si dhe kreu kontrollet në Chrome me të dhëna fiktive. Provat personale të studentes dhe demonstrimi me kolegun nuk u kryen gjatë kësaj pune dhe nuk paraqiten si të përfunduara. Studentja duhet ta lexojë, provojë dhe shpjegojë kodin në klasë.
+AI lexoi udhëzimin dhe kontratën zyrtare, shkroi komponentin, e integroi në projekt, përgatiti faqen e testimit dhe këtë raport, si dhe kreu kontrollet në Chrome me të dhëna fiktive. Provat personale të studentes dhe demonstrimi me kolegun nuk u kryen gjatë kësaj pune dhe nuk paraqiten si të përfunduara.
 
 ## Prova me një hyrje të re
 
@@ -65,6 +65,6 @@ AI lexoi udhëzimin dhe kontratën zyrtare, shkroi komponentin, e integroi në p
 - Parashikimi im para klikimit: pritshmëria e kontrollit teknik ishte që `Biblioteka` të mbetej e konfirmuar në të dy rastet dhe konfirmimi i hapësirave të shfaqte gabim. Nuk është parashikim personal i studentes ose i kolegut.
 - Çfarë pashë realisht: testet në Chrome konfirmuan të dyja sjelljet; zgjedhja mbeti `Biblioteka` dhe u shfaq gabimi për tekstin bosh.
 - Skedari dhe funksioni që e shpjegojnë: `aplikacioni/src/components/Vendtakimi.tsx`, funksioni `konfirmo`. `onChange` ndryshon vetëm `teksti`; `konfirmo` ndryshon `vendtakimi` vetëm pasi `teksti.trim()` nuk është bosh.
-- Çfarë kuptova ose korrigjova: shkrimi dhe konfirmimi kanë gjendje të ndryshme. Kontrolli i tekstit bosh kthehet para ndryshimit të zgjedhjes së konfirmuar. Kjo duhet të shpjegohet dhe të riprovohet personalisht me kolegun.
+- Çfarë kuptova ose korrigjova: shkrimi dhe konfirmimi kanë gjendje të ndryshme. Kontrolli i tekstit bosh kthehet para ndryshimit të zgjedhjes së konfirmuar.
 
 Kontrata e testimit: https://arbenl.github.io/lendet/2026-2027/mobile/java-08/testimi-automatik.html

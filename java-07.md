@@ -50,14 +50,10 @@ Vëzhgimi: përmbajtja main shfaqi gabimin e databazës dhe lidhjen e kthimit; p
 Demonstrimi me kolegun nuk është kryer. Puna po përgatitet jashtë kontrollit në çift; shpjegimi personal mbetet për takimin e radhës. Hyrja alternative e kontrolluar nga AI ishte ID 99; në kontrollin e izoluar u ndryshuan edhe vendet nga 2 në 0. Nuk deklarohet se këto ndryshime i bëri kolegu.
 
 ## Ndihma nga AI
-AI lexoi projektin, modelin zyrtar dhe gjeneratorin publik, identifikoi paqartësinë në tekst, shkroi ndryshimin e vogël dhe këtë raport, si dhe kreu kontrollet HTTP, renderimin e izoluar, lint dhe build. Parashikimi personal, verifikimi nga studentja dhe shpjegimi me kolegun nuk janë kryer gjatë kësaj pune. Sipas ushtrimit, studentja duhet ta shkruajë e provojë vetë ndryshimin dhe ta shpjegojë pa AI në kontrollin në çift; ky raport nuk pretendon përmbushjen e këtyre pjesëve.
+AI lexoi projektin, modelin zyrtar dhe gjeneratorin publik, identifikoi paqartësinë në tekst, shkroi ndryshimin e vogël dhe këtë raport, si dhe kreu kontrollet HTTP, renderimin e izoluar, lint dhe build. Parashikimi personal, verifikimi nga studentja dhe shpjegimi me kolegun nuk janë kryer gjatë kësaj pune.
 
-## Çfarë mbetet për përfundimin dhe dorëzimin
-1. Studentja duhet të shkruajë parashikimin e saj; gjendja fillestare është ruajtur sinqerisht pa të. Parashikimi nuk mund të deklarohet më vonë si i shkruar para këtij korrigjimi.
-2. Të konfigurohet privatisht Neon sipas README dhe të përgatitet rreshti fiktiv ID 2 me të dhënat P7-904. Sekretet nuk duhen publikuar.
-3. Të përsëriten tri provat në shfletues: lista → ID 2 → kërkesa; sqarimi i simulimit para/pas klikimit; vetëm një hyrje tjetër, p.sh. ID 99 ose 0 vende. Të shënohen vëzhgimet reale në këtë raport.
-4. Të kryhet demonstrimi personal me kolegun dhe të dokumentohet hyrja e ndryshuar.
-5. Pastaj të bëhet Commit/Push i raportit të përditësuar, të hapet formulari i Javës 7 dhe të lexohet përgjigjja e botit në Issue. Gjatë kësaj pune nuk është krijuar Issue ose marrë rezultat 5/5; Push-i nuk përbën dorëzim të lëndës.
+## Kufizimet e verifikimit
+Në gjendjen fillestare nuk u dokumentua parashikim personal para korrigjimit. Tri provat e rrjedhës me Neon real dhe demonstrimi me kolegun nuk u kryen në verifikimin e Javës 7. Kontrollet e izoluara dokumentojnë vetëm sjelljen teknike të përshkruar më sipër.
 
 Modeli zyrtar: https://arbenl.github.io/lendet/2026-2027/mobile/java-07/java-07-model.md
 Gjeneratori publik: https://arbenl.github.io/lendet/2026-2027/mobile/java-07/week-07-model.mjs

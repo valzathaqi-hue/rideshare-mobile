@@ -26,7 +26,7 @@ Kontrolli lokal HTTP konfirmoi mesazhin “Simulim: Në pritje” te `/udhetimi/
 - `npm run lint` dhe `npm run build` përfunduan me sukses.
 - Kontrollet HTTP u kryen lokalisht në versionin production, në portin 3005.
 
-Këto janë kontrolle teknike me ndihmën e AI-së. Prova vizuale në telefon dhe prova me një koleg nuk janë kryer gjatë këtij kontrolli dhe duhen bërë nga studenti. Përgjigjja automatike e dorëzimit në GitHub nuk është kontrolluar këtu.
+Këto janë kontrolle teknike me ndihmën e AI-së. Prova vizuale në telefon dhe prova me një koleg nuk janë kryer gjatë këtij kontrolli.
 
 ## Kufijtë e projektit
 
@@ -34,4 +34,4 @@ Kërkesa është vetëm demonstrim. Nuk ka rezervim real, hyrje përdoruesi, dat
 
 ## Ndihma nga AI
 
-Përdora AI për kontrollin e kërkesave, korrigjimin e konfigurimit, dokumentimin dhe provat teknike lokale. Kodin dhe rrjedhën do t'i provoj edhe vetë në shfletues.
+Përdora AI për kontrollin e kërkesave, korrigjimin e konfigurimit, dokumentimin dhe provat teknike lokale.
