@@ -1,6 +1,5 @@
 import "server-only";
-import { getServerSession } from "next-auth";
-import { authOptions } from "./auth";
+import { perdoruesiIm } from "./auth";
 import { getSql } from "./db";
 
 export type GjendjaUdhetimit = {
@@ -19,11 +18,11 @@ function kontrolloId(id: string) {
 }
 
 async function sesioniIm() {
-  const session = await getServerSession(authOptions);
-  if (!session?.user?.id || !/^\d+$/.test(session.user.id)) {
-    throw new GabimGjendjeje(401, "Hyr me GitHub për të parë dhe dërguar kërkesa.");
+  const user = await perdoruesiIm();
+  if (!user) {
+    throw new GabimGjendjeje(401, "Hyr në llogari për të parë dhe dërguar kërkesa.");
   }
-  return session.user;
+  return user;
 }
 
 export async function lexoGjendjen(id: string): Promise<GjendjaUdhetimit> {

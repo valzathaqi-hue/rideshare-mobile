@@ -39,14 +39,14 @@ export default async function Panel({ searchParams }: {
       <h1>Paneli im</h1>
       {mesazh && <p role="status">{mesazh}</p>}
       {!p ? (
-        <p>Lista është publike. Për panelin hyr me llogarinë tënde GitHub.</p>
+        <p>Lista është publike. Për panelin hyr në llogarinë tënde.</p>
       ) : (
         <>
           <p>Përshëndetje, {p.emri}. Roli: <strong>{p.roli}</strong>.</p>
-          <p>ID ime GitHub: <code>{p.id}</code></p>
+          <p>ID e profilit tim: <code>{p.id}</code></p>
         </>
       )}
-      <Hyrja brenda={Boolean(p)} />
+      <Hyrja brenda={Boolean(p)} neon={Boolean(process.env.NEON_AUTH_BASE_URL)} />
       {p?.roli === "shofer" ? (
         <form action={ruajOren} className="panel-form">
           <h2>Ndrysho orën e udhëtimit tim</h2>

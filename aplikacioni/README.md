@@ -20,6 +20,37 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Neon PostgreSQL dhe Neon Auth
+
+Brenda dosjes `aplikacioni`, krijo ose përditëso `.env.local`.
+
+```dotenv
+DATABASE_URL="adresa PostgreSQL me pooling nga Connect"
+NEON_AUTH_BASE_URL="Auth URL nga Neon Console"
+NEON_AUTH_COOKIE_SECRET="sekret i rastësishëm me të paktën 32 karaktere"
+```
+
+Zgjidh të njëjtën degë dhe databazë për URL-në e lidhjes dhe Neon Auth.
+Në PowerShell mund ta gjenerosh sekretin me
+`node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"`.
+Mbaji vlerat e `.env.local` private.
+
+Për një databazë të re, ekzekuto `schema.sql`, `schema-java05.sql`,
+`schema-java09.sql` dhe `schema-java10.sql` me këtë rend. Nëse migrimet
+janë ekzekutuar në databazën tënde, vazhdo me `npm install` dhe `npm run dev`.
+Hap `/panel` për regjistrim ose hyrje me email.
+
+Për një databazë Neon të re, pasi të vendosësh `DATABASE_URL` në `.env.local`,
+mund t'i zbatosh të katër skedarët SQL me `node scripts/setup-neon.mjs --apply`.
+Pa `--apply` komanda vetëm kontrollon ndarjen e skedarëve SQL. Skripti ndalon
+nëse gjen ndonjë nga tabelat e RideShare; për databaza ekzistuese përdor migrime
+të veçanta. Krijimi fillestar kryhet në një transaksion me lidhje direkte.
+
+Kur nuk caktohet `NEON_AUTH_BASE_URL`, aplikacioni përdor konfigurimin
+ekzistues NextAuth me GitHub. Llogaritë Neon Auth krijojnë profile të veçanta
+me prefiks `neon:` dhe fillojnë me rolin `udhetar`. Për t'i caktuar një rol
+shoferi në databazën e provës, përdor ID-në që shfaqet në panel.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

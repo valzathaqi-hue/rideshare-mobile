@@ -1,20 +1,19 @@
 import "server-only";
-import { getServerSession } from "next-auth";
-import { authOptions } from "./auth";
+import { perdoruesiIm } from "./auth";
 import { getSql } from "./db";
 
 type Profil = { id: string; emri: string; roli: "udhetar" | "shofer" };
 
 export async function profiliIm(): Promise<Profil | null> {
-  const session = await getServerSession(authOptions);
-  const id = session?.user?.id;
-  if (!id || !/^\d+$/.test(id)) return null;
+  const user = await perdoruesiIm();
+  const id = user?.id;
+  if (!id) return null;
 
   const sql = getSql();
   // Profili i ri është udhëtar. Formulari nuk cakton rol.
   await sql`
     INSERT INTO profilet (github_id, emri)
-    VALUES (${id}, ${session.user.name ?? "Student"})
+    VALUES (${id}, ${user?.name ?? "Student"})
     ON CONFLICT (github_id) DO NOTHING
   `;
   const rows = await sql`

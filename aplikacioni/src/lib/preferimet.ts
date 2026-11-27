@@ -1,6 +1,5 @@
 import "server-only";
-import { getServerSession } from "next-auth";
-import { authOptions } from "./auth";
+import { perdoruesiIm } from "./auth";
 import { getSql } from "./db";
 
 export type GjendjaPreferimeve = {
@@ -14,9 +13,9 @@ export type RezultatiPreferimit =
   | { ok: false; mesazh: string };
 
 export async function lexoPreferimet(): Promise<GjendjaPreferimeve> {
-  const session = await getServerSession(authOptions);
-  const id = session?.user?.id;
-  if (!id || !/^\d+$/.test(id)) return { perdoruesi: null, ids: [], gabim: null };
+  const user = await perdoruesiIm();
+  const id = user?.id;
+  if (!id) return { perdoruesi: null, ids: [], gabim: null };
   const sql = getSql();
   const rows = await sql`SELECT udhetimi_id FROM preferimet WHERE github_id = ${id} ORDER BY udhetimi_id`;
   return { perdoruesi: id, ids: rows.map((r) => String(r.udhetimi_id)), gabim: null };
@@ -24,10 +23,10 @@ export async function lexoPreferimet(): Promise<GjendjaPreferimeve> {
 
 export async function shtoPreferimin(id: unknown): Promise<RezultatiPreferimit> {
   try {
-    const session = await getServerSession(authOptions);
-    const perdoruesi = session?.user?.id;
-    if (!perdoruesi || !/^\d+$/.test(perdoruesi)) {
-      return { ok: false, mesazh: "Hyr me GitHub për të ruajtur udhëtimin." };
+    const user = await perdoruesiIm();
+    const perdoruesi = user?.id;
+    if (!perdoruesi) {
+      return { ok: false, mesazh: "Hyr në llogari për të ruajtur udhëtimin." };
     }
     if (typeof id !== "string" || !/^[a-zA-Z0-9_-]{1,64}$/.test(id)) {
       return { ok: false, mesazh: "ID e udhëtimit nuk është e vlefshme." };
@@ -41,7 +40,7 @@ export async function shtoPreferimin(id: unknown): Promise<RezultatiPreferimit> 
     const sql = getSql();
     await sql`
       INSERT INTO profilet (github_id, emri)
-      VALUES (${perdoruesi}, ${session.user.name ?? "Student"})
+      VALUES (${perdoruesi}, ${user?.name ?? "Student"})
       ON CONFLICT (github_id) DO NOTHING
     `;
     const rows = await sql`

@@ -48,7 +48,7 @@ export default function UdhetimetMePreferime({ udhetimet, fillimi }: {
         <p role="alert">{fillimi.gabim} Rifresko faqen për të provuar përsëri.</p>
       ) : fillimi.perdoruesi ? (
         <p aria-live="polite">Të preferuarat: <strong data-testid="favorites-count">{ids.length}</strong></p>
-      ) : <p><Link href="/panel">Hyr me GitHub</Link> për të ruajtur preferimet e tua.</p>}
+      ) : <p><Link href="/panel">Hyr në llogari</Link> për të ruajtur preferimet e tua.</p>}
       <p>Preferim personal · jo rezervim. Vendet dhe vendtakimi nuk ndryshojnë.</p>
       <div className="trip-list">
         {udhetimet.map((udhetim) => {

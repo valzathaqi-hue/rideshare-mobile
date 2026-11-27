@@ -147,7 +147,7 @@ export default function GjendjaUdhetimit({ id }: { id: string }) {
           : lidhja === "unavailable" ? "Gjendja nuk është e disponueshme për këtë sesion ose udhëtim."
           : "Po lexojmë gjendjen…"}
       </p>
-      {lidhja === "login" && <Link href="/panel">Hyr me GitHub</Link>}
+      {lidhja === "login" && <Link href="/panel">Hyr në llogari</Link>}
       <p>Përditësim automatik çdo 5 sekonda pas përfundimit të leximit.</p>
       {pamja && <>
         <h3>{pamja.roli === "shofer" ? "Kërkesat për udhëtimin tim" : "Kërkesa ime"}</h3>

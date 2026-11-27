@@ -2,7 +2,10 @@
 
 import { signIn, signOut } from "next-auth/react";
 
-export default function Hyrja({ brenda }: { brenda: boolean }) {
+import NeonHyrja from "./NeonHyrja";
+
+export default function Hyrja({ brenda, neon }: { brenda: boolean; neon: boolean }) {
+  if (neon) return <NeonHyrja brenda={brenda} />;
   return brenda ? (
     <button className="action" onClick={() => signOut({ callbackUrl: "/panel" })}>
       Dil
