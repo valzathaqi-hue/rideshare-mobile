@@ -2,6 +2,20 @@
 
 Projekt universitar në Next.js me App Router. Vazhdon idenë dhe skicën e Javës 2.
 
+## Java 11 · Përgjigjja bëhet njoftim
+
+Pranimi i kërkesës krijon një njoftim personal në të njëjtin transaksion me
+konfirmimin e vendit. Çifti unik kërkesë–përgjigje pengon njoftimet e dyfishta.
+Lista `/njoftimet` dhe numri i palexuar rilexohen çdo 5 sekonda; historia fillestare
+nuk shfaqet si alarm i ri. Hapja e njoftimit çon te `/kerkesa/{id}` dhe ruan
+leximin vetëm pas konfirmimit të serverit. Historia mbetet pas rifreskimit.
+
+Migrimi është `aplikacioni/schema-java11.sql`, pas migrimeve të Javës 10.
+Ai është zbatuar në Neon pas provës në degën e veçantë `java-11-njoftimet-test`.
+Tri rastet dhe kontrollet shtesë dokumentohen te [java-11.md](java-11.md).
+Provat në Chrome përdorën sesione fiktive të nënshkruara; hyrja me llogari reale
+dhe demonstrimi në çift nuk janë verifikuar. Web Push dhe refuzimi nuk janë përfshirë.
+
 ## Java 10 · Dy ekrane, një gjendje
 
 Shtova kërkesën reale dhe pranimin te detajet e udhëtimit. E rilexoj gjendjen rreth çdo 5 sekonda, pa lexime të mbivendosura. Në ndërprerje ruaj pamjen e fundit me paralajmërim; pas rilidhjes e rilexoj menjëherë. Pranimin dhe uljen e vendeve i ruaj së bashku në PostgreSQL, me kontroll të pronarit dhe pa ulje të përsëritur.

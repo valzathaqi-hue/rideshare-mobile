@@ -8,7 +8,7 @@ import { neon } from '@neondatabase/serverless';
 const { loadEnvConfig } = nextEnv;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const files = ['schema.sql', 'schema-java05.sql', 'schema-java09.sql', 'schema-java10.sql'];
+const files = ['schema.sql', 'schema-java05.sql', 'schema-java09.sql', 'schema-java10.sql', 'schema-java11.sql'];
 
 // These checked-in files use $$ function bodies and no semicolons in strings.
 function statements(source) {

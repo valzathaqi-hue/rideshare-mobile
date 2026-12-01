@@ -36,12 +36,12 @@ Në PowerShell mund ta gjenerosh sekretin me
 Mbaji vlerat e `.env.local` private.
 
 Për një databazë të re, ekzekuto `schema.sql`, `schema-java05.sql`,
-`schema-java09.sql` dhe `schema-java10.sql` me këtë rend. Nëse migrimet
+`schema-java09.sql`, `schema-java10.sql` dhe `schema-java11.sql` me këtë rend. Nëse migrimet
 janë ekzekutuar në databazën tënde, vazhdo me `npm install` dhe `npm run dev`.
 Hap `/panel` për regjistrim ose hyrje me email.
 
 Për një databazë Neon të re, pasi të vendosësh `DATABASE_URL` në `.env.local`,
-mund t'i zbatosh të katër skedarët SQL me `node scripts/setup-neon.mjs --apply`.
+mund t'i zbatosh të pesë skedarët SQL me `node scripts/setup-neon.mjs --apply`.
 Pa `--apply` komanda vetëm kontrollon ndarjen e skedarëve SQL. Skripti ndalon
 nëse gjen ndonjë nga tabelat e RideShare; për databaza ekzistuese përdor migrime
 të veçanta. Krijimi fillestar kryhet në një transaksion me lidhje direkte.
@@ -50,6 +50,23 @@ Kur nuk caktohet `NEON_AUTH_BASE_URL`, aplikacioni përdor konfigurimin
 ekzistues NextAuth me GitHub. Llogaritë Neon Auth krijojnë profile të veçanta
 me prefiks `neon:` dhe fillojnë me rolin `udhetar`. Për t'i caktuar një rol
 shoferi në databazën e provës, përdor ID-në që shfaqet në panel.
+
+## Njoftimet personale · Java 11
+
+`schema-java11.sql` shton tabelën `njoftimet` dhe trigger-in e pranimit.
+Në databazë ekzistuese ky migrim zbatohet pas skemës së Javës 10.
+Njoftimet krijohen për pranime pas migrimit; pranimeve historike nuk u shtohen alarme.
+Lista është në `/njoftimet`; secili njoftim hap `/kerkesa/{id}`.
+Leximi ruhet përmes POST vetëm për marrësin dhe nuk ndryshon vendet.
+
+`npm run test:java11` kryen provat në Chrome me sesione fiktive NextAuth,
+kundër një dege të veçantë Neon dhe një serveri Next.js në portin 3011.
+Skedari privat `.env.java11-test.local` përcakton `DATABASE_URL`,
+`NEXTAUTH_SECRET`, `NEXTAUTH_URL=http://localhost:3011`, `NEON_AUTH_BASE_URL=`
+dhe `RIDESHARE_TEST_BRANCH=java-11-njoftimet-test`.
+Testi krijon vetëm profile dhe udhëtime fiktive në atë degë. Playwright është
+varësi zhvillimi; `BROWSER_PATH` mund të përcaktojë një shfletues të instaluar.
+Pamjet dhe rezultatet ruhen në `artifacts/java11/`, jashtë Git-it.
 
 ## Learn More
 

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:java11": "node --env-file=.env.java11-test.local tests/java11.mjs"
   },
   "dependencies": {
     "@neon/auth": "^0.8.2",
@@ -23,6 +24,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.2",
+    "playwright": "1.62.1",
     "typescript": "^5"
   }
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Pwa from "@/components/Pwa";
+import NjoftimetProvider from "@/components/NjoftimetProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,8 +12,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="sq">
       <body>
-        <Pwa />
-        {children}
+        <NjoftimetProvider>
+          <Pwa />
+          {children}
+        </NjoftimetProvider>
       </body>
     </html>
   );

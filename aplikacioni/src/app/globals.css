@@ -127,3 +127,41 @@ main {
   border: 0;
 }
 
+.notifications-nav {
+  max-width: 720px;
+  margin: auto;
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+}
+
+.notification-toast {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  width: min(360px, calc(100vw - 24px));
+  padding: 16px 44px 16px 16px;
+  background: #192d4c;
+  border: 2px solid #89ddff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px #0008;
+  overflow-wrap: anywhere;
+  z-index: 10;
+}
+
+.notification-toast button {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  min-width: 40px;
+  min-height: 40px;
+  color: white;
+  background: transparent;
+  border: 0;
+  font-size: 24px;
+}
+
+.notification-toast p { margin-top: 0; }
+
