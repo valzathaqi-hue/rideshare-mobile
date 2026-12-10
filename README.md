@@ -2,6 +2,13 @@
 
 Projekt universitar në Next.js me App Router. Vazhdon idenë dhe skicën e Javës 2.
 
+## Java 13 · Ekrani i ngushtë dhe tastiera
+
+Lidhjet kanë sipërfaqe të paktën 44 × 44 px dhe fokusi është 3 px.
+Lista dhe detajet u provuan në 320 dhe 375 px, si edhe me tastierë.
+Raporti: [java-13.md](java-13.md). Matjet dhe pamjet: [provat/java13/](provat/java13/).
+Prova me koleg në telefon fizik është kryer.
+
 ## Java 11 · Përgjigjja bëhet njoftim
 
 Pranimi i kërkesës krijon një njoftim personal në të njëjtin transaksion me

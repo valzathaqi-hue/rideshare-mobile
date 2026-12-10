@@ -1,0 +1,631 @@
+{
+  "faza": "para",
+  "data": "2026-12-10T17:50:39.394Z",
+  "shfletuesi": "158.0.8127.89",
+  "mjeti": "Chrome DOM, getBoundingClientRect, getComputedStyle dhe Performance API përmes Playwright",
+  "mjedisi": "Next.js dev, pa kufizim CPU ose rrjeti, sesion publik, service worker i bllokuar",
+  "faqet": [
+    {
+      "route": "/",
+      "viewport": 375,
+      "gjeresiaFaqes": 375,
+      "zmadhimi": 1,
+      "loadMs": 1212,
+      "kontrollet": [
+        {
+          "etiketa": "RideShare",
+          "tag": "A",
+          "gjeresia": 70.86,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Njoftimet —",
+          "tag": "A",
+          "gjeresia": 87.48,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Lista për lexim pa internet",
+          "tag": "A",
+          "gjeresia": 182.55,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Hyr / Paneli im",
+          "tag": "A",
+          "gjeresia": 103.44,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Hyr në llogari",
+          "tag": "A",
+          "gjeresia": 94.98,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Shiko detajet",
+          "tag": "A",
+          "gjeresia": 120.16,
+          "lartesia": 44,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "☆ Ruaj udhëtimin",
+          "tag": "BUTTON",
+          "gjeresia": 152.64,
+          "lartesia": 44,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Shiko detajet",
+          "tag": "A",
+          "gjeresia": 120.16,
+          "lartesia": 44,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "☆ Ruaj udhëtimin",
+          "tag": "BUTTON",
+          "gjeresia": 152.64,
+          "lartesia": 44,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Shiko detajet",
+          "tag": "A",
+          "gjeresia": 120.16,
+          "lartesia": 44,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "☆ Ruaj udhëtimin",
+          "tag": "BUTTON",
+          "gjeresia": 152.64,
+          "lartesia": 44,
+          "fontPx": 16
+        }
+      ],
+      "focus": [
+        {
+          "etiketa": "RideShare",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "Njoftimet —",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "Lista për lexim pa internet",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "Hyr / Paneli im",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "Hyr në llogari",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "Shiko detajet",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlinePx": 3,
+          "ngjyra": "rgb(137, 221, 255)"
+        },
+        {
+          "etiketa": "Shiko detajet",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlinePx": 3,
+          "ngjyra": "rgb(137, 221, 255)"
+        },
+        {
+          "etiketa": "Shiko detajet",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlinePx": 3,
+          "ngjyra": "rgb(137, 221, 255)"
+        },
+        {
+          "etiketa": null,
+          "tag": "NEXTJS-PORTAL",
+          "focusVisible": false,
+          "outline": "none",
+          "outlinePx": 3,
+          "ngjyra": "rgb(117, 117, 117)"
+        },
+        {
+          "etiketa": null,
+          "tag": "NEXTJS-PORTAL",
+          "focusVisible": false,
+          "outline": "none",
+          "outlinePx": 3,
+          "ngjyra": "rgb(117, 117, 117)"
+        },
+        {
+          "etiketa": null,
+          "tag": "NEXTJS-PORTAL",
+          "focusVisible": false,
+          "outline": "none",
+          "outlinePx": 3,
+          "ngjyra": "rgb(117, 117, 117)"
+        }
+      ],
+      "konfirmimi": null,
+      "pamja": "para-lista-375.png"
+    },
+    {
+      "route": "/udhetimi/2",
+      "viewport": 375,
+      "gjeresiaFaqes": 375,
+      "zmadhimi": 1,
+      "loadMs": 1999,
+      "kontrollet": [
+        {
+          "etiketa": "RideShare",
+          "tag": "A",
+          "gjeresia": 70.86,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Njoftimet —",
+          "tag": "A",
+          "gjeresia": 87.48,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Lista për lexim pa internet",
+          "tag": "A",
+          "gjeresia": 182.55,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "← Kthehu te lista",
+          "tag": "A",
+          "gjeresia": 118.72,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Hyr në llogari",
+          "tag": "A",
+          "gjeresia": 94.98,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "p.sh. Biblioteka",
+          "tag": "INPUT",
+          "gjeresia": 289,
+          "lartesia": 44,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Konfirmo në telefon",
+          "tag": "BUTTON",
+          "gjeresia": 168.58,
+          "lartesia": 44,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Përdor vendndodhjen time",
+          "tag": "BUTTON",
+          "gjeresia": 217,
+          "lartesia": 44,
+          "fontPx": 16
+        }
+      ],
+      "focus": [
+        {
+          "etiketa": "RideShare",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "Njoftimet —",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "Lista për lexim pa internet",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "← Kthehu te lista",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "Hyr në llogari",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "p.sh. Biblioteka",
+          "tag": "INPUT",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlinePx": 3,
+          "ngjyra": "rgb(137, 221, 255)"
+        },
+        {
+          "etiketa": "Konfirmo në telefon",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlinePx": 3,
+          "ngjyra": "rgb(137, 221, 255)"
+        },
+        {
+          "etiketa": "Përdor vendndodhjen time",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlinePx": 3,
+          "ngjyra": "rgb(137, 221, 255)"
+        }
+      ],
+      "konfirmimi": "Biblioteka Test 13",
+      "pamja": "para-detajet-375.png"
+    },
+    {
+      "route": "/",
+      "viewport": 320,
+      "gjeresiaFaqes": 320,
+      "zmadhimi": 1,
+      "loadMs": 2135,
+      "kontrollet": [
+        {
+          "etiketa": "RideShare",
+          "tag": "A",
+          "gjeresia": 70.86,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Njoftimet —",
+          "tag": "A",
+          "gjeresia": 87.48,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Lista për lexim pa internet",
+          "tag": "A",
+          "gjeresia": 182.55,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Hyr / Paneli im",
+          "tag": "A",
+          "gjeresia": 103.44,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Hyr në llogari",
+          "tag": "A",
+          "gjeresia": 94.98,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Shiko detajet",
+          "tag": "A",
+          "gjeresia": 120.16,
+          "lartesia": 44,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "☆ Ruaj udhëtimin",
+          "tag": "BUTTON",
+          "gjeresia": 152.64,
+          "lartesia": 44,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Shiko detajet",
+          "tag": "A",
+          "gjeresia": 120.16,
+          "lartesia": 44,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "☆ Ruaj udhëtimin",
+          "tag": "BUTTON",
+          "gjeresia": 152.64,
+          "lartesia": 44,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Shiko detajet",
+          "tag": "A",
+          "gjeresia": 120.16,
+          "lartesia": 44,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "☆ Ruaj udhëtimin",
+          "tag": "BUTTON",
+          "gjeresia": 152.64,
+          "lartesia": 44,
+          "fontPx": 16
+        }
+      ],
+      "focus": [
+        {
+          "etiketa": "RideShare",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "Njoftimet —",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "Lista për lexim pa internet",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "Hyr / Paneli im",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "Hyr në llogari",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "Shiko detajet",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlinePx": 3,
+          "ngjyra": "rgb(137, 221, 255)"
+        },
+        {
+          "etiketa": "Shiko detajet",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlinePx": 3,
+          "ngjyra": "rgb(137, 221, 255)"
+        },
+        {
+          "etiketa": "Shiko detajet",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlinePx": 3,
+          "ngjyra": "rgb(137, 221, 255)"
+        },
+        {
+          "etiketa": null,
+          "tag": "NEXTJS-PORTAL",
+          "focusVisible": false,
+          "outline": "none",
+          "outlinePx": 3,
+          "ngjyra": "rgb(117, 117, 117)"
+        },
+        {
+          "etiketa": null,
+          "tag": "NEXTJS-PORTAL",
+          "focusVisible": false,
+          "outline": "none",
+          "outlinePx": 3,
+          "ngjyra": "rgb(117, 117, 117)"
+        },
+        {
+          "etiketa": null,
+          "tag": "NEXTJS-PORTAL",
+          "focusVisible": false,
+          "outline": "none",
+          "outlinePx": 3,
+          "ngjyra": "rgb(117, 117, 117)"
+        }
+      ],
+      "konfirmimi": null,
+      "pamja": "para-lista-320.png"
+    },
+    {
+      "route": "/udhetimi/2",
+      "viewport": 320,
+      "gjeresiaFaqes": 320,
+      "zmadhimi": 1,
+      "loadMs": 1466,
+      "kontrollet": [
+        {
+          "etiketa": "RideShare",
+          "tag": "A",
+          "gjeresia": 70.86,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Njoftimet —",
+          "tag": "A",
+          "gjeresia": 87.48,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Lista për lexim pa internet",
+          "tag": "A",
+          "gjeresia": 182.55,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "← Kthehu te lista",
+          "tag": "A",
+          "gjeresia": 118.72,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Hyr në llogari",
+          "tag": "A",
+          "gjeresia": 94.98,
+          "lartesia": 21,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "p.sh. Biblioteka",
+          "tag": "INPUT",
+          "gjeresia": 234,
+          "lartesia": 44,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Konfirmo në telefon",
+          "tag": "BUTTON",
+          "gjeresia": 168.58,
+          "lartesia": 44,
+          "fontPx": 16
+        },
+        {
+          "etiketa": "Përdor vendndodhjen time",
+          "tag": "BUTTON",
+          "gjeresia": 217,
+          "lartesia": 44,
+          "fontPx": 16
+        }
+      ],
+      "focus": [
+        {
+          "etiketa": "RideShare",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "Njoftimet —",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "Lista për lexim pa internet",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "← Kthehu te lista",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "Hyr në llogari",
+          "tag": "A",
+          "focusVisible": true,
+          "outline": "auto",
+          "outlinePx": 1,
+          "ngjyra": "rgb(16, 16, 16)"
+        },
+        {
+          "etiketa": "p.sh. Biblioteka",
+          "tag": "INPUT",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlinePx": 3,
+          "ngjyra": "rgb(137, 221, 255)"
+        },
+        {
+          "etiketa": "Konfirmo në telefon",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlinePx": 3,
+          "ngjyra": "rgb(137, 221, 255)"
+        },
+        {
+          "etiketa": "Përdor vendndodhjen time",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlinePx": 3,
+          "ngjyra": "rgb(137, 221, 255)"
+        }
+      ],
+      "konfirmimi": "Biblioteka Test 13",
+      "pamja": "para-detajet-320.png"
+    }
+  ]
+}
