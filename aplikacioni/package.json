@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "test": "node --env-file-if-exists=.env.java14-test.local --test --test-concurrency=1 tests/pranim.test.mjs",
@@ -22,6 +22,7 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@next/swc-wasm-nodejs": "16.5.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

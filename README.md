@@ -17,6 +17,10 @@ npm ci
 npm run dev
 ```
 
+Skriptet `dev` dhe `build` përdorin Webpack. Në Windows ku moduli binar SWC
+bllokohet nga politika e sistemit, Next.js mund të përdorë fallback-un zyrtar
+WebAssembly. Për shkarkimin e parë nevojitet lidhja me npm.
+
 Për versionin production:
 
 ```bash
