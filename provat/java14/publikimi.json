@@ -1,0 +1,23 @@
+{
+    "date":  "2026-12-17T09:35:50.9792513Z",
+    "deploymentCommit":  "a63dcb30152ee5f005911ce4c5a12e8573cdc01b",
+    "deploymentStatus":  "success",
+    "deploymentUrl":  "https://vercel.com/valzathaqi-hue/rideshare-mobile/9HNWs7VfPGH5actPLCiQV3mCxZJ1",
+    "applicationUrl":  "https://rideshare-mobile-nu-ashen.vercel.app",
+    "applicationTree":  "1325641d42f27db658f709e65cdc26abff0fd28e",
+    "/":  {
+              "status":  200,
+              "databaseError":  true
+          },
+    "/api/udhetimet":  {
+                           "status":  503
+                       },
+    "/manifest.webmanifest":  {
+                                  "status":  200,
+                                  "databaseError":  false
+                              },
+    "/favicon.ico":  {
+                         "status":  200,
+                         "databaseError":  false
+                     }
+}

@@ -73,6 +73,20 @@ dhe tri testet përfunduan me sukses pas këtyre korrigjimeve.
 Adresa e aplikacionit është https://rideshare-mobile-nu-ashen.vercel.app.
 Vercel përdor repository-n tim dhe dosjen `aplikacioni` si rrënjë.
 
+Publikova commit-in `a63dcb30152ee5f005911ce4c5a12e8573cdc01b` dhe GitHub
+raportoi **Vercel: success — Deployment has completed**. Deployment-i është
+[ky version në Vercel](https://vercel.com/valzathaqi-hue/rideshare-mobile/9HNWs7VfPGH5actPLCiQV3mCxZJ1).
+Dosja `aplikacioni` ka të njëjtën pemë Git në commit-in e testuar dhe në atë të
+publikuar: `1325641d42f27db658f709e65cdc26abff0fd28e`. Commit-et pas kodit
+ndryshuan raportin dhe provat, jo aplikacionin e testuar.
+
+Pas deployment-it, më 17 dhjetor 2026 në 10:35 CET, kontrollova adresat pa
+sesion hyrjeje: faqja kryesore ktheu 200, manifesti 200 dhe favicon-i 200.
+Faqja ende shfaqi gabimin e databazës dhe `/api/udhetimet` ktheu 503.
+Prandaj build-in dhe publikimin i kam përfunduar, por demonstrimin funksional
+publik ende nuk e kam përfunduar. Rezultatet janë te
+[provat/java14/publikimi.json](provat/java14/publikimi.json).
+
 Në kontrollin fillestar, versioni publik ishte commit-i
 `5d08838cfe7f6a67effb9721360cae72c2575ff8`. Faqja ktheu HTTP 200, por shfaqi
 gabimin e databazës; API-ja publike e udhëtimeve ktheu 503. Prandaj hapjen e
@@ -114,6 +128,9 @@ Testet automatike nuk provojnë hyrjen reale OAuth ose përdorimin në telefon
 fizik. Testimi me gabim u bë vetëm në degën e izoluar dhe u anulua plotësisht.
 Demonstrimin publik do ta quaj të përfunduar pasi të verifikoj deployment-in
 e versionit të testuar, lidhjen me databazën dhe dy sesionet në telefon.
+Deployment-in e verifikova; mbeten lidhja me databazën dhe prova në telefon.
+Issue-n e dorëzimit dhe përgjigjen e kontrollit automatik të Javës 14 ende
+nuk i kam përfunduar.
 
 ## Përdorimi i AI
 
