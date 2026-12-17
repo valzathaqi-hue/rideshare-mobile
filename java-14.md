@@ -52,7 +52,7 @@ Transaksioni u anulua dhe kontrollova që funksioni origjinal u rikthye dhe
 udhëtimi i asaj prove nuk mbeti në databazë. Variantin me gabim nuk e publikova.
 
 Versioni i kodit të kontrolluar është
-`cd6387db9454eb01a0d2b020dfd108114a4fb396`. Vendimin për kontrollin para
+`9e09cb699dd62e9b4658f45c349af5421c9e26bf`. Vendimin për kontrollin para
 publikimit e mora nga rezultatet lokale; nuk kam shtuar CI që pretendon
 ekzekutimin e këtyre testeve pa konfigurimin privat të degës test.
 Rezultatet janë te [provat/java14/rezultatet.json](provat/java14/rezultatet.json)
@@ -67,7 +67,10 @@ Në kontrollin fillestar, versioni publik ishte commit-i
 `5d08838cfe7f6a67effb9721360cae72c2575ff8`. Faqja ktheu HTTP 200, por shfaqi
 gabimin e databazës; API-ja publike e udhëtimeve ktheu 503. Prandaj hapjen e
 faqes nuk e llogarita si demonstrim funksional. Te konfigurimi Production
-shtova sekretin që mungonte, `NEON_AUTH_COOKIE_SECRET`.
+shtova sekretin që mungonte, `NEON_AUTH_COOKIE_SECRET`. Databaza e integrimit
+Vercel është `neon-coquelicot-blanket`, ndërsa provat lokale përdorin projektin
+`rideshare-mobile`. Hapja e databazës së integrimit kërkoi verifikim me email
+për lidhjen e llogarisë Neon me VercelMarketplace; kontrolli u ndal në atë hap.
 
 Demonstrimin e këtij versioni në telefon fizik, me dy llogari dhe rilexim pas
 pranimit, ende nuk e kam regjistruar. Provat me llogari reale të javëve të
@@ -90,6 +93,12 @@ Skedarët privatë të konfigurimit përjashtohen nga Git; në raport kam shënu
 vetëm emrat e variablave.
 
 ## Kufizimet dhe hapi i ardhshëm
+
+Pas `npm audit fix --ignore-scripts` u korrigjuan varësitë e pajtueshme,
+përfshirë paralajmërimin kritik për `cross-spawn`. Audit-i mbeti me një
+paralajmërim të nivelit moderate për Next.js 16.4.2; përditësimin e framework-ut
+jashtë versionit të caktuar nuk e përfshiva në këtë javë. Pas ndryshimit të
+lockfile-it i përsërita build-in, tri testet dhe lint-in me sukses.
 
 Testet automatike nuk provojnë hyrjen reale OAuth ose përdorimin në telefon
 fizik. Testimi me gabim u bë vetëm në degën e izoluar dhe u anulua plotësisht.
