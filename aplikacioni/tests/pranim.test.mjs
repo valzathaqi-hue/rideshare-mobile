@@ -61,14 +61,23 @@ before(async () => {
     windowsHide: true, stdio: ['ignore', log, log],
   });
   const deadline = Date.now() + 60000;
+  let ready = false;
   while (Date.now() < deadline) {
     assert.equal(server.exitCode, null, 'Serveri u ndal; kontrollo artifacts/java14/server.log.');
     try {
-      if ((await fetch(base + '/api/udhetimet', { signal: AbortSignal.timeout(2000) })).ok) return;
+      if ((await fetch(base + '/api/udhetimet', { signal: AbortSignal.timeout(2000) })).ok) {
+        ready = true;
+        break;
+      }
     } catch {}
     await delay(300);
   }
-  throw new Error('Serveri nuk u pergatit brenda 60 sekondave.');
+  assert(ready, 'Serveri nuk u pergatit brenda 60 sekondave.');
+  const manifest = await fetch(base + '/manifest.webmanifest');
+  assert.equal(manifest.status, 200);
+  assert.equal((await manifest.json()).name, 'RideShare AAB');
+  assert.equal((await fetch(base + '/favicon.ico')).status, 200);
+  assert((await (await fetch(base)).text()).includes('rel="manifest"'));
 });
 
 after(async () => {

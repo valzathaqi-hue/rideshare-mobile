@@ -5,6 +5,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "RideShare · Udhëtimet për AAB",
+  manifest: "/manifest.webmanifest",
+  icons: { icon: "/favicon.ico" },
   description: "Projekt universitar me udhëtime fiktive, kërkesa dhe përditësim automatik të gjendjes.",
 };
 
