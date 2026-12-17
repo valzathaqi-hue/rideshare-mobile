@@ -1,4 +1,3 @@
-// Ruajmë vetëm dokumentin offline, ikonat dhe listën publike.
 const CACHE = "rideshare-public-v1";
 const API = "/api/udhetimet";
 const SHELL = ["/offline.html", "/icons/icon-192.png", "/icons/icon-512.png"];
@@ -30,7 +29,6 @@ async function readPublicList(request) {
     try {
       await cache.put(API, fresh.clone());
     } catch {
-      // Lista shfaqet edhe kur pajisja nuk ka hapësirë për kopjen.
       fresh.headers.delete("x-rideshare-saved-at");
     }
     return fresh;
@@ -62,5 +60,4 @@ self.addEventListener("fetch", event => {
       return saved || new Response("Hape RideShare një herë me internet.", { status: 503 });
     }));
   }
-  // POST, /panel, /api/auth dhe faqet e tjera nuk ruhen e nuk ridërgohen.
 });

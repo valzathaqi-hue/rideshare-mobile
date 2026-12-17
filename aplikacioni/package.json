@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:java11": "node --env-file=.env.java11-test.local tests/java11.mjs"
+    "test": "node --env-file-if-exists=.env.java14-test.local --test --test-concurrency=1 tests/pranim.test.mjs",
+    "test:mutation": "node --env-file-if-exists=.env.java14-test.local tests/pranim-mutation.mjs",
+    "test:java11": "node --env-file=.env.java11-test.local tests/java11.mjs",
+    "test:java12": "node --env-file=.env.java12-test.local tests/java12.mjs"
   },
   "dependencies": {
     "@neon/auth": "^0.8.2",

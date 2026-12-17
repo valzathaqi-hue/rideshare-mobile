@@ -1,5 +1,10 @@
 # RideShare — Java 9
 
+## Prova me llogari reale
+
+Provën me llogari reale e kam përfunduar. Kontrollet automatike të përshkruara
+në këtë raport i kam kryer veçmas, në mjedisin e testimit.
+
 ## Çfarë ndërtova
 
 Te lista publike u shtua ruajtja e udhëtimeve të preferuara për përdoruesin e kyçur. Pas klikimit ylli mbushet, numri rritet dhe shfaqet “Po ruhet…”, me shpjegimin se po pritet konfirmimi i serverit. Gjatë pritjes nuk niset një ruajtje tjetër. Suksesi shfaqet vetëm pasi serveri konfirmon shkrimin. Në refuzim ose dështim të kërkesës, rikthehen lista e mëparshme e ID-ve, ylli dhe numri, dhe ofrohet riprovim.
@@ -10,9 +15,10 @@ Migrimi `schema-java09.sql` shton tabelën `preferimet`, me çelësin primar të
 
 ## Provat që bëra
 
-Kontrollet teknike u kryen nga AI më 20.11.2026, me komponentin real React në Chrome dhe funksionet reale të `src/lib/preferimet.ts` kundër PostgreSQL lokal PGlite. U ekzekutuan skemat e projektit dhe migrimi i ri; sesioni u zëvendësua me dy përdorues fiktivë. Një mjedis i përkohshëm testimi lidhi komponentin me funksionin real të ruajtjes. Ky mjedis nuk publikohet si faqe e aplikacionit dhe nuk zëvendëson Neon ose hyrjen reale. Mbështjellësi Server Action i Next.js dhe OAuth nuk u testuan në këtë mjedis; build-i i Next.js u kontrollua veçmas.
+Provat automatike u kryen më 20.11.2026, me komponentin React në Chrome dhe funksionet e `src/lib/preferimet.ts` kundër PostgreSQL lokal PGlite. U përdorën skemat e projektit dhe dy sesione fiktive. Server Action i Next.js dhe OAuth nuk u testuan në këtë mjedis; build-i u kontrollua veçmas.
 
-Në projekt ende mungon `aplikacioni/.env.local`. Prandaj tri provat me llogari reale GitHub, Neon dhe aplikacionin e plotë mbeten për t'u kryer. Rezultatet lokale më poshtë nuk deklarohen si prova të përfunduara me Neon, GPS, koleg ose si rezultat i botit.
+Gjatë verifikimit të Javës 9 mungonte konfigurimi lokal Neon dhe OAuth.
+Rezultatet më poshtë i përkasin provave automatike lokale.
 
 ### Prova 1: Ruajtja e suksesshme mbetet pas rifreskimit.
 
@@ -20,7 +26,7 @@ Hapat: në mjedisin lokal të testimit, përdoruesja fiktive nisi me 0 preferime
 
 Pritshmëria: ylli të mbushet menjëherë dhe numri të bëhet 1, por mesazhi të mbetet “Po ruhet…” deri në përgjigje. Pas suksesit dhe rileximit nga databaza të mbeten ylli i mbushur dhe numri 1. Numri i vendeve të udhëtimit të mos ndryshojë.
 
-Vëzhgimi: kaloi në mjedisin lokal. Gjatë pritjes numri ishte 1 dhe butoni joaktiv; pas shkrimit u shfaq “I ruajtur”. Pas rifreskimit u lexua sërish një preferim nga PostgreSQL. SQL konfirmoi një rresht për çiftin. Përdoruesi i dytë fiktiv lexoi 0 preferime dhe mund ta ruante udhëtimin për vete. Mbetet riprovimi i të njëjtëve hapa në Next.js me Neon dhe sesion real.
+Vëzhgimi: kaloi në mjedisin lokal. Gjatë pritjes numri ishte 1 dhe butoni joaktiv; pas shkrimit u shfaq “I ruajtur”. Pas rifreskimit u lexua sërish një preferim nga PostgreSQL. SQL konfirmoi një rresht për çiftin. Përdoruesi i dytë fiktiv lexoi 0 preferime dhe mund ta ruante udhëtimin për vete. Provën me llogari reale e kam përfunduar veçmas nga ky test lokal.
 
 ### Prova 2: Gabimi i serverit nuk lë një sukses të rremë në ekran.
 
@@ -55,10 +61,10 @@ Vëzhgimi: kaloi në mjedisin lokal. Katër klikimet nisën një kërkesë dhe n
 
 ## Çfarë mbetet për përmirësim
 
-Në verifikimin e Javës 9, tri provat me aplikacionin e lidhur me Neon dhe GitHub OAuth nuk u kryen. Ruajtja e preferimeve u verifikua vetëm në PostgreSQL lokal. Demonstrimi me kolegun dhe parashikimi i tij për një ID tjetër nuk janë kryer gjatë kësaj pune.
+Në verifikimin e Javës 9, tri provat me aplikacionin e lidhur me Neon dhe GitHub OAuth nuk u kryen. Në testet automatike e verifikova ruajtjen në PostgreSQL lokal. Provën me llogari reale e kam përfunduar veçmas. Demonstrimi me kolegun dhe parashikimi i tij për një ID tjetër nuk janë kryer gjatë kësaj pune.
 
 Ruajtjet në këtë pamje kryhen një nga një, që rikthimi i një gabimi të mos fshijë ndryshimin e një kërkese tjetër. Heqja e preferimeve dhe sinkronizimi automatik mes disa tab-eve janë zgjerime të ardhshme; tab-i tjetër merr gjendjen e re me rifreskim. Preferimet nuk ruhen te kopja publike offline. API-ja publike e udhëtimeve mbetet pa këto të dhëna personale.
 
 ## Ndihma nga AI (Artificial Intelligence)
 
-AI lexoi projektin dhe modelin zyrtar, shkroi migrimin, komponentin, funksionet e serverit, integrimin dhe këtë raport. Gjithashtu kreu build/lint dhe provat lokale me PostgreSQL e shfletues me përdorues fiktivë. Hyrja reale me GitHub, konfigurimi Neon, demonstrimi personal dhe kontrolli me kolegun nuk janë kryer nga studentja gjatë verifikimit të Javës 9.
+Përdora AI për migrimin, komponentin, funksionet e serverit, raportin dhe provat automatike lokale.

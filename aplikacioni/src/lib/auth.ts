@@ -3,7 +3,6 @@ import { createNeonAuth } from "@neon/auth/next/server";
 import { getServerSession, type DefaultSession, type NextAuthOptions } from "next-auth";
 import GitHubProvider from "next-auth/providers/github";
 
-// GitHub verifikon identitetin. Roli lexohet veçmas nga Neon.
 export const authOptions: NextAuthOptions = {
   secret: process.env.NEXTAUTH_SECRET,
   providers: [

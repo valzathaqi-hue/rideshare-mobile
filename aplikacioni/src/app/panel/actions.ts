@@ -18,6 +18,5 @@ export async function ruajOren(formData: FormData) {
     revalidatePath("/");
     revalidatePath(`/udhetimi/${id}`);
   }
-  // redirect është jashtë try/catch, sepse ndërpret rrjedhën e Next.js.
   redirect("/panel?m=" + mesazh);
 }

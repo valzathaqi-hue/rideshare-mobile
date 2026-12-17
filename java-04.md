@@ -35,4 +35,4 @@ Kodi përfundoi me sukses kontrollet `npm run lint` dhe `npm run build`. Në ver
 
 ## Ndihma nga AI (Artificial Intelligence – inteligjencë artificiale)
 
-Përdora AI për përshtatjen e shembullit të profesorit, instalimin e paketave, kodin SQL, dokumentimin dhe kontrollet teknike lokale. Kontrollet e kryera nga AI janë shënuar më sipër; nuk janë deklaruar si prova personale me koleg ose si lidhje e suksesshme me Neon.
+Përdora AI për kodin SQL, konfigurimin, raportin dhe kontrollet automatike lokale.

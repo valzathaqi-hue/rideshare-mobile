@@ -13,6 +13,17 @@ a {
   color: #89ddff;
 }
 
+a:not(.action) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+
 main {
   max-width: 720px;
   margin: auto;
@@ -110,7 +121,7 @@ main {
   font-weight: 400;
 }
 
-.action:focus-visible, .meeting input:focus-visible {
+a:focus-visible, button:focus-visible, input:focus-visible {
   outline: 3px solid #89ddff;
   outline-offset: 3px;
 }

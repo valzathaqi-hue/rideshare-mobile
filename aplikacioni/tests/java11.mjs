@@ -1,5 +1,3 @@
-// Integration test against a dedicated Neon branch and a running Next.js server.
-// OAuth is replaced with signed, fictitious NextAuth sessions, not real accounts.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,7 +10,6 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE
 const base = process.env.TEST_BASE_URL || 'http://localhost:3011';
 assert(process.env.DATABASE_URL && process.env.NEXTAUTH_SECRET, 'Test environment required');
 const sql = neon(process.env.DATABASE_URL);
-// Never run the fixture writes against the application's normal environment.
 assert(process.env.RIDESHARE_TEST_BRANCH === 'java-11-njoftimet-test', 'Dedicated test branch required');
 const run = String(Date.now());
 const driverId = run + '1';

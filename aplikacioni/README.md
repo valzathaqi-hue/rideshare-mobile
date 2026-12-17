@@ -36,12 +36,12 @@ Në PowerShell mund ta gjenerosh sekretin me
 Mbaji vlerat e `.env.local` private.
 
 Për një databazë të re, ekzekuto `schema.sql`, `schema-java05.sql`,
-`schema-java09.sql`, `schema-java10.sql` dhe `schema-java11.sql` me këtë rend. Nëse migrimet
+`schema-java09.sql`, `schema-java10.sql`, `schema-java11.sql` dhe `schema-java12.sql` me këtë rend. Nëse migrimet
 janë ekzekutuar në databazën tënde, vazhdo me `npm install` dhe `npm run dev`.
 Hap `/panel` për regjistrim ose hyrje me email.
 
 Për një databazë Neon të re, pasi të vendosësh `DATABASE_URL` në `.env.local`,
-mund t'i zbatosh të pesë skedarët SQL me `node scripts/setup-neon.mjs --apply`.
+mund t'i zbatosh të gjashtë skedarët SQL me `node scripts/setup-neon.mjs --apply`.
 Pa `--apply` komanda vetëm kontrollon ndarjen e skedarëve SQL. Skripti ndalon
 nëse gjen ndonjë nga tabelat e RideShare; për databaza ekzistuese përdor migrime
 të veçanta. Krijimi fillestar kryhet në një transaksion me lidhje direkte.
@@ -67,6 +67,15 @@ dhe `RIDESHARE_TEST_BRANCH=java-11-njoftimet-test`.
 Testi krijon vetëm profile dhe udhëtime fiktive në atë degë. Playwright është
 varësi zhvillimi; `BROWSER_PATH` mund të përcaktojë një shfletues të instaluar.
 Pamjet dhe rezultatet ruhen në `artifacts/java11/`, jashtë Git-it.
+
+## Pranimi i sigurt · Java 12
+
+Në databaza ekzistuese zbato `schema-java12.sql` pas migrimit të Javës 10
+(dhe Javës 11 kur përdoren njoftimet). Rruga e pranimit mbetet e njëjta.
+`npm run test:java12` kryen provat me API reale dhe Neon, përfshirë dy
+pranime të mbivendosura për vendin e fundit dhe anulimin e shkrimit përgjysmë.
+Konfigurimi privat, rezultatet dhe kufizimet janë te `../java-12.md`.
+Testi nis vetë serverin production në portin 3012; kryej `npm run build` më parë.
 
 ## Learn More
 

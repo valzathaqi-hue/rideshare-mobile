@@ -40,4 +40,4 @@ Gjatë provës, kolegu duhet të gjejë udhëtimin për në AAB dhe të kërkoj�
 
 ## 8. Ndihma nga AI
 
-Përdora AI për ta strukturuar dokumentin dhe për ta krijuar skicën. Përmbajtjen e kontrollova dhe e mbajta sipas kërkesave të ushtrimit.
+Përdora AI për strukturën e dokumentit dhe skicën.

@@ -10,12 +10,11 @@ export default function Pwa() {
     if (!("serviceWorker" in navigator)) return;
     let cancelled = false;
 
-    // Renderimi në server nuk mbush cache-n e JSON-it.
     async function warmSnapshot() {
       if (cancelled || !navigator.serviceWorker.controller) return;
       try {
         await fetch("/api/udhetimet", { cache: "no-store" });
-      } catch { /* Pa rrjet; worker-i provon kopjen e ruajtur. */ }
+      } catch {}
     }
 
     navigator.serviceWorker.addEventListener("controllerchange", warmSnapshot);

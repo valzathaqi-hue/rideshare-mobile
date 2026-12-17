@@ -10,7 +10,6 @@ export async function profiliIm(): Promise<Profil | null> {
   if (!id) return null;
 
   const sql = getSql();
-  // Profili i ri është udhëtar. Formulari nuk cakton rol.
   await sql`
     INSERT INTO profilet (github_id, emri)
     VALUES (${id}, ${user?.name ?? "Student"})
@@ -31,7 +30,6 @@ export async function ndryshoOren(id: string, ora: string) {
   }
 
   const sql = getSql();
-  // Pronari vjen nga sesioni. Roli kontrollohet sërish gjatë UPDATE.
   const rows = await sql`
     UPDATE udhetimet SET ora = ${ora}
     WHERE id = ${id} AND shofer_id = ${p.id}

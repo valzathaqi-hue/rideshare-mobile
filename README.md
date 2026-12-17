@@ -2,6 +2,91 @@
 
 Projekt universitar në Next.js me App Router. Vazhdon idenë dhe skicën e Javës 2.
 
+## Java 14 · Testimi dhe publikimi përfundimtar
+
+Shtova tri teste integrimi për pranimin e vlefshëm, vendin e zënë dhe shoferin
+pa leje. Testet përdorin API-në reale, serverin Next.js production dhe një degë
+të veçuar Neon. Identitetet e testeve janë fiktive, me sesione NextAuth të
+nënshkruara. Rezultatet dhe kufizimet i kam shënuar te [java-14.md](java-14.md).
+
+Nga rrënja e repository-t:
+
+```bash
+cd aplikacioni
+npm ci
+npm run dev
+```
+
+Për versionin production:
+
+```bash
+npm run build
+npm start
+```
+
+Për provat përgatis privatisht `aplikacioni/.env.java14-test.local`:
+
+```dotenv
+DATABASE_URL="LIDHJA_E_DEGES_SE_VECUAR_TEST"
+NEXTAUTH_SECRET="SEKRETI_LOKAL_I_TESTIMIT"
+NEXTAUTH_URL="http://localhost:3014"
+NEON_AUTH_BASE_URL=
+RIDESHARE_TEST_BRANCH="java-12-pranimi-test"
+RIDESHARE_TEST_ENDPOINT="HOSTI_DIREKT_I_DEGES_TEST"
+```
+
+Për këto prova ripërdor degën e izoluar `java-12-pranimi-test`. Mbështetet edhe
+një degë me emrin `java-14-pranimi-test`. Ajo duhet të ketë skemën deri te Java 11;
+testet zbatojnë migrimin e Javës 12. Endpoint-i duhet t'i përkasë degës test dhe
+të ndryshojë nga databaza e aplikacionit në `.env.local`.
+
+```bash
+npm run build
+npm run test:mutation
+npm test
+npm run lint
+```
+
+`npm test` ekzekuton saktësisht tri rastet në `tests/pranim.test.mjs`, nis serverin
+në portin 3014 dhe e mbyll në fund. Krijon vetëm profile e udhëtime fiktive me
+ID të reja dhe i largon të dhënat e veta pas provës. `test:mutation` provon
+mosuljen e vendeve brenda një transaksioni që anulohet; funksioni dhe të dhënat
+rikthehen pa publikuar variantin me gabim. Daljet lokale janë në `artifacts/java14/`.
+
+Në Vercel përdor `aplikacioni` si Root Directory, `npm ci` për instalim dhe
+`npm run build` për ndërtim. Variablat e aplikacionit janë `DATABASE_URL`,
+`NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET`, `NEXTAUTH_SECRET` dhe `NEXTAUTH_URL`;
+për alternativën GitHub përdor edhe `GITHUB_ID` dhe `GITHUB_SECRET`.
+`NEXTAUTH_URL` duhet të jetë adresa publike kur publikohet në Vercel.
+Vlerat private dhe skedarët `.env.local` e `.env.java14-test.local` nuk futen në Git.
+
+## Statusi i provave me llogari reale
+
+Provat me llogari reale i kam përfunduar për Javët 5, 9, 10, 11 dhe 12.
+Kontrollet automatike i kam dokumentuar veçmas në raportet javore.
+
+## Java 13 · Ekrani i ngushtë dhe tastiera
+
+Lidhjet e navigimit kanë sipërfaqe të paktën 44 × 44 px dhe lidhjet,
+butonat e fushat kanë fokus të dukshëm 3 px. Lista dhe detajet u matën në
+Chrome në 375 dhe 320 px, para dhe pas ndryshimit. Krahasimi dhe kufizimet
+janë te [java-13.md](java-13.md); matjet dhe pamjet te [provat/java13/](provat/java13/).
+Prova me koleg në telefon fizik është kryer. Dorëzimi në GitHub mbetet për t'u kryer.
+
+## Java 12 · Një vend, një pranim i sigurt
+
+Forcova pranimin ekzistues me kontrolle në të dy shkrimet dhe anulim të
+transaksionit nëse statusi nuk ruhet. Vetëm shoferi pronar mund të pranojë;
+përsëritja nuk ul vende sërish. Dy pranime të njëkohshme për 1 vend dhanë
+vetëm një fitues në të dy renditjet e provuara në Neon.
+
+Migrimi `aplikacioni/schema-java12.sql` zbatohet pas Javës 10 (dhe Javës 11
+kur përdoren njoftimet). U provua në degën `java-12-pranimi-test` dhe u
+zbatua në degën e aplikacionit pa shtuar të dhëna prove atje.
+Raporti [java-12.md](java-12.md) përmban tri rastet, kufizimet dhe udhëzimet
+për `npm run test:java12`; [provat/java12/](provat/java12/) përmban rezultatet
+dhe pamjet pa sekrete. Demonstrimin e kreva edhe me llogari reale.
+
 ## Java 11 · Përgjigjja bëhet njoftim
 
 Pranimi i kërkesës krijon një njoftim personal në të njëjtin transaksion me
@@ -13,8 +98,10 @@ leximin vetëm pas konfirmimit të serverit. Historia mbetet pas rifreskimit.
 Migrimi është `aplikacioni/schema-java11.sql`, pas migrimeve të Javës 10.
 Ai është zbatuar në Neon pas provës në degën e veçantë `java-11-njoftimet-test`.
 Tri rastet dhe kontrollet shtesë dokumentohen te [java-11.md](java-11.md).
-Provat në Chrome përdorën sesione fiktive të nënshkruara; hyrja me llogari reale
-dhe demonstrimi në çift nuk janë verifikuar. Web Push dhe refuzimi nuk janë përfshirë.
+Provat automatike në Chrome përdorën sesione fiktive të nënshkruara.
+Provën me llogari reale e kam përfunduar;
+demonstrimi në çift nuk është dokumentuar si i kryer në raportin e kësaj jave.
+Web Push dhe refuzimi nuk janë përfshirë.
 
 ## Java 10 · Dy ekrane, një gjendje
 
@@ -29,7 +116,7 @@ Për provën me llogaritë e mia të testimit:
 
 E lexoj gjendjen personale në `GET /api/udhetimet/{id}/gjendja`; në të njëjtën rrugë dërgoj POST me `veprimi: "kerko"` ose `veprimi: "prano"` dhe `kerkesaId`. Identitetin nuk e dërgoj nga telefoni: e merr serveri nga sesioni. Lidhjen e vjetër `/udhetimi/{id}/kerkesa` e ridrejtoj te detajet, pa krijuar kërkesë përmes GET-it.
 
-Te [java-10.md](java-10.md) dokumentohen tri provat lokale dhe kufizimet e verifikimit. Lidhja me Neon dhe leximi publik i udhëtimeve u verifikuan më 27 nëntor 2026; tri skenarët me dy llogari reale ende nuk janë verifikuar në Neon.
+Te [java-10.md](java-10.md) dokumentohen tri provat lokale dhe kufizimet e verifikimit. Lidhja me Neon dhe leximi publik i udhëtimeve u verifikuan më 27 nëntor 2026. Provën me llogari reale e kam përfunduar.
 
 ## Java 9 · Udhëtimet e preferuara
 

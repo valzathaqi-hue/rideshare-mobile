@@ -3,7 +3,6 @@ import UdhetimetMePreferime from "@/components/UdhetimetMePreferime";
 import { lexoUdhetimet, type Udhetim } from "@/lib/udhetimet";
 import { lexoPreferimet, type GjendjaPreferimeve } from "@/lib/preferimet";
 
-// Lexo të dhënat përsëri kur faqja hapet ose rifreskohet.
 export const dynamic = "force-dynamic";
 
 export default async function Home() {

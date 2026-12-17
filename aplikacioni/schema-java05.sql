@@ -1,4 +1,3 @@
--- Ekzekuto në të njëjtën databazë Neon ku u ekzekutua schema.sql.
 CREATE TABLE IF NOT EXISTS profilet (
   github_id TEXT PRIMARY KEY,
   emri TEXT NOT NULL,
@@ -8,7 +7,6 @@ CREATE TABLE IF NOT EXISTS profilet (
 ALTER TABLE udhetimet
   ADD COLUMN IF NOT EXISTS shofer_id TEXT REFERENCES profilet(github_id);
 
--- Pronari fiktiv për provën e refuzimit; nuk është llogari reale.
 INSERT INTO profilet (github_id, emri, roli)
 VALUES ('DEMO-SHOFER-2', 'Shoferi tjetër (demo)', 'shofer')
 ON CONFLICT (github_id) DO NOTHING;

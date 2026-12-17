@@ -32,7 +32,6 @@ export async function shtoPreferimin(id: unknown): Promise<RezultatiPreferimit> 
       return { ok: false, mesazh: "ID e udhëtimit nuk është e vlefshme." };
     }
 
-    // Vetëm provë lokale; refuzimi ndodh përpara çdo shkrimi në databazë.
     if (process.env.NODE_ENV === "development" && process.env.PREFERIME_REFUZO_PROVEN === "1") {
       return { ok: false, mesazh: "Nuk u ruajt (refuzim prove). Provo përsëri." };
     }
@@ -50,11 +49,9 @@ export async function shtoPreferimin(id: unknown): Promise<RezultatiPreferimit> 
       DO UPDATE SET udhetimi_id = EXCLUDED.udhetimi_id
       RETURNING udhetimi_id
     `;
-    // Përsëritja konfirmon të njëjtin çift; nuk krijon rresht tjetër.
     if (rows.length !== 1) return { ok: false, mesazh: "Udhëtimi nuk u gjet. Kthehu te lista." };
     return { ok: true, id: String(rows[0].udhetimi_id) };
   } catch {
-    // Një përgjigje e humbur nuk provon që shkrimi nuk ndodhi. Riprovimi është idempotent.
     return { ok: false, mesazh: "Nuk u konfirmua ruajtja. Provo përsëri ose rifresko faqen." };
   }
 }

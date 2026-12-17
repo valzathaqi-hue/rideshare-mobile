@@ -76,7 +76,6 @@ export default function NjoftimetProvider({ children }: { children: React.ReactN
         if (mbyllur || kyVersion !== versioni) return;
         if (typeof data.perdoruesi !== "string" || !Array.isArray(data.njoftimet)) throw new Error("Histori e pavlefshme.");
         if (perdoruesi !== data.perdoruesi) {
-          // Ngarkimi fillestar per secilin identitet eshte histori, jo alarm.
           perdoruesi = data.perdoruesi;
           pare = new Set(data.njoftimet.map(n => n.id));
           setToast(null);

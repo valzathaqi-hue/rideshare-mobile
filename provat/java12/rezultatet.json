@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-03T17:39:08.304Z",
+  "branch": "java-12-pranimi-test",
+  "cases": [
+    {
+      "case": 1,
+      "trip": "W12-1796319548304-1",
+      "request": "1",
+      "before": {
+        "vende": 2,
+        "kerkesat": [
+          {
+            "id": "1",
+            "statusi": "ne_pritje",
+            "pranuar_me": null
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "mesazh": "Pranimi u ruajt. Po rilexojmë gjendjen."
+        },
+        "start": 1796319557325,
+        "end": 1796319557526
+      },
+      "repeats": [
+        {
+          "status": 200,
+          "body": {
+            "mesazh": "Pranimi u ruajt. Po rilexojmë gjendjen."
+          },
+          "start": 1796319558204,
+          "end": 1796319558394
+        },
+        {
+          "status": 200,
+          "body": {
+            "mesazh": "Pranimi u ruajt. Po rilexojmë gjendjen."
+          },
+          "start": 1796319558205,
+          "end": 1796319558412
+        }
+      ],
+      "after": {
+        "vende": 1,
+        "kerkesat": [
+          {
+            "id": "1",
+            "statusi": "e_pranuar",
+            "pranuar_me": "2026-12-03T17:39:17.363635+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "case": 2,
+      "trip": "W12-1796319548304-2",
+      "request": "2",
+      "denials": [
+        {
+          "label": "pa sesion",
+          "status": 401,
+          "body": {
+            "error": "Hyr në llogari për të parë dhe dërguar kërkesa."
+          },
+          "start": 1796319560179,
+          "end": 1796319560186
+        },
+        {
+          "label": "cookie e dëmtuar",
+          "status": 401,
+          "body": {
+            "error": "Hyr në llogari për të parë dhe dërguar kërkesa."
+          },
+          "start": 1796319560466,
+          "end": 1796319560484
+        },
+        {
+          "label": "udhëtar me fusha të falsifikuara",
+          "status": 403,
+          "body": {
+            "error": "Pranimi kërkon shoferin pronar. Hyr me llogarinë e tij."
+          },
+          "start": 1796319560774,
+          "end": 1796319560981
+        },
+        {
+          "label": "shofer tjetër",
+          "status": 403,
+          "body": {
+            "error": "Pranimi kërkon shoferin pronar. Hyr me llogarinë e tij."
+          },
+          "start": 1796319561184,
+          "end": 1796319561390
+        },
+        {
+          "label": "ID e pavlefshme",
+          "status": 400,
+          "body": {
+            "error": "ID e kërkesës nuk është e vlefshme."
+          },
+          "start": 1796319561571,
+          "end": 1796319561578
+        },
+        {
+          "label": "ID jashtë bigint",
+          "status": 400,
+          "body": {
+            "error": "ID e kërkesës nuk është e vlefshme."
+          },
+          "start": 1796319561763,
+          "end": 1796319561772
+        },
+        {
+          "label": "ID numerike JSON",
+          "status": 400,
+          "body": {
+            "error": "Veprim i pavlefshëm."
+          },
+          "start": 1796319562428,
+          "end": 1796319562433
+        },
+        {
+          "label": "kërkesë e udhëtimit tjetër",
+          "status": 404,
+          "body": {
+            "error": "Udhëtimi ose kërkesa nuk u gjet."
+          },
+          "start": 1796319562720,
+          "end": 1796319563028
+        },
+        {
+          "label": "JSON i prishur",
+          "status": 400,
+          "body": {
+            "error": "Kërkesë e pavlefshme."
+          },
+          "start": 1796319563695,
+          "end": 1796319563700
+        },
+        {
+          "label": "origjinë tjetër",
+          "status": 403,
+          "body": {
+            "error": "Origjinë e palejuar."
+          },
+          "start": 1796319564182,
+          "end": 1796319564186
+        }
+      ],
+      "after": {
+        "vende": 2,
+        "kerkesat": [
+          {
+            "id": "2",
+            "statusi": "ne_pritje",
+            "pranuar_me": null
+          }
+        ]
+      }
+    },
+    {
+      "case": 3,
+      "order": 1,
+      "trip": "W12-1796319548304-3",
+      "requests": [
+        "3",
+        "4"
+      ],
+      "launchOrder": [
+        "3",
+        "4"
+      ],
+      "databaseCallsWaitingTogether": 2,
+      "responses": [
+        {
+          "status": 200,
+          "body": {
+            "mesazh": "Pranimi u ruajt. Po rilexojmë gjendjen."
+          },
+          "start": 1796319569060,
+          "end": 1796319576484
+        },
+        {
+          "status": 409,
+          "body": {
+            "error": "Nuk ka vende të lira. Kërkesa nuk u pranua."
+          },
+          "start": 1796319569061,
+          "end": 1796319576492
+        }
+      ],
+      "winner": "3",
+      "loser": "4",
+      "after": {
+        "vende": 0,
+        "kerkesat": [
+          {
+            "id": "3",
+            "statusi": "e_pranuar",
+            "pranuar_me": "2026-12-03T17:39:29.093785+00:00"
+          },
+          {
+            "id": "4",
+            "statusi": "ne_pritje",
+            "pranuar_me": null
+          }
+        ]
+      }
+    },
+    {
+      "case": 3,
+      "order": 2,
+      "trip": "W12-1796319548304-4",
+      "requests": [
+        "5",
+        "6"
+      ],
+      "launchOrder": [
+        "6",
+        "5"
+      ],
+      "databaseCallsWaitingTogether": 2,
+      "responses": [
+        {
+          "status": 200,
+          "body": {
+            "mesazh": "Pranimi u ruajt. Po rilexojmë gjendjen."
+          },
+          "start": 1796319582177,
+          "end": 1796319588218
+        },
+        {
+          "status": 409,
+          "body": {
+            "error": "Nuk ka vende të lira. Kërkesa nuk u pranua."
+          },
+          "start": 1796319582177,
+          "end": 1796319588220
+        }
+      ],
+      "winner": "6",
+      "loser": "5",
+      "after": {
+        "vende": 0,
+        "kerkesat": [
+          {
+            "id": "5",
+            "statusi": "ne_pritje",
+            "pranuar_me": null
+          },
+          {
+            "id": "6",
+            "statusi": "e_pranuar",
+            "pranuar_me": "2026-12-03T17:39:42.215749+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "case": "rollback-and-negative-seats",
+      "trip": "W12-1796319548304-5",
+      "request": "7",
+      "after": {
+        "vende": 2,
+        "kerkesat": [
+          {
+            "id": "7",
+            "statusi": "ne_pritje",
+            "pranuar_me": null
+          }
+        ]
+      }
+    }
+  ]
+}

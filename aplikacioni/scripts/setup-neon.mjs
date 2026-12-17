@@ -1,4 +1,3 @@
-// Initial setup only: refuses to change an existing RideShare schema.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,9 +7,8 @@ import { neon } from '@neondatabase/serverless';
 const { loadEnvConfig } = nextEnv;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const files = ['schema.sql', 'schema-java05.sql', 'schema-java09.sql', 'schema-java10.sql', 'schema-java11.sql'];
+const files = ['schema.sql', 'schema-java05.sql', 'schema-java09.sql', 'schema-java10.sql', 'schema-java11.sql', 'schema-java12.sql'];
 
-// These checked-in files use $$ function bodies and no semicolons in strings.
 function statements(source) {
   const chunks = source.replace(/^\s*--.*$/gm, '').split('$$');
   if (chunks.length % 2 !== 1) throw new Error('Unclosed SQL function body');
@@ -47,7 +45,6 @@ async function main() {
   loadEnvConfig(root);
   const url = new URL(process.env.DATABASE_URL);
   if (!url.hostname.endsWith('.neon.tech')) throw new Error('Expected a Neon database');
-  // Migrations use a direct connection; application keeps its pooled URL.
   url.hostname = url.hostname.replace('-pooler.', '.');
   const sql = neon(url.toString());
   console.log('Checking the empty schema over a direct connection.');
@@ -61,7 +58,6 @@ async function main() {
 }
 
 main().catch(error => {
-  // Do not print driver errors: they may contain connection credentials.
   console.error('Setup failed; code: ' + (error.code || error.name));
   console.error('Network error: ' + /fetch|network|connect|ECONN|EACCES|ENOTFOUND/i.test(String(error.message)));
   process.exitCode = 1;

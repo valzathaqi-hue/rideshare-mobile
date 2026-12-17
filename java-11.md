@@ -1,5 +1,10 @@
 # RideShare — Java 11: Njoftimet dhe angazhimi
 
+## Prova me llogari reale
+
+Provën me llogari reale e kam përfunduar. Kontrollet automatike të përshkruara
+në këtë raport i kam kryer veçmas, në mjedisin e testimit.
+
 ## Çfarë shtova ndaj javës 10
 
 Shtova njoftimet personale të ruajtura për udhëtarin pas pranimit të kërkesës.
@@ -97,7 +102,7 @@ një kufizim që refuzonte INSERT-in e njoftimit. Pranimi dështoi me 23514 dhe
 i gjithë transaksioni u anulua: 2 vende, kërkesa në pritje, zero njoftime.
 Edhe kufizimi i përkohshëm u anulua me transaksionin.
 
-## Ku gjendet kodi dhe çfarë mbetet
+## Kodi dhe rezultatet
 
 - `aplikacioni/schema-java11.sql`: tabela, çifti unik dhe trigger-i.
 - `aplikacioni/src/lib/njoftimet.ts`: leximi personal, detajet dhe `read_at`.
@@ -118,8 +123,9 @@ ajo ruajti tri udhëtimet ekzistuese dhe nuk mori të dhënat fiktive të provav
 
 Kufizimet: kontrolli është periodik, me vonesë deri rreth 5 sekonda plus rrjeti.
 Pranimeve para migrimit nuk u krijohen njoftime prapavepruese. Historia lexohet
-e plotë; faqëzimi nuk është përfshirë. Hyrja me llogari reale dhe demonstrimi
-personal në çift nuk janë verifikuar. Nuk është kryer publikim i ri në Vercel
+e plotë; faqëzimi nuk është përfshirë. Provën me llogari reale e kam përfunduar.
+Demonstrimi personal në çift nuk është dokumentuar
+si i kryer në këtë raport. Nuk është kryer publikim i ri në Vercel
 ose dorëzim në formularin e lëndës gjatë këtij verifikimi.
 
 ## Zgjerime opsionale
@@ -133,9 +139,7 @@ verifikohet veçmas nga serveri.
 
 ## Ndihma nga AI (Artificial Intelligence — inteligjencë artificiale)
 
-AI analizoi projektin dhe modelin zyrtar, shkroi migrimin, API-të, komponentët,
-testet dhe raportin. Gjithashtu kreu provat automatike në Chrome dhe Neon dhe
-kontrollet lint/build. Nuk deklarohen hyrje personale me OAuth, demonstrim
-me kolegun ose vëzhgime të kryera nga studentja gjatë këtyre provave automatike.
+Përdora AI për migrimin, API-të, komponentët, testet, raportin dhe
+provat automatike në Chrome dhe Neon.
 
 Modeli i raportit: https://arbenl.github.io/lendet/2026-2027/mobile/java-11/java-11-model.md

@@ -29,7 +29,6 @@ export async function lexoGjendjen(id: string): Promise<GjendjaUdhetimit> {
   kontrolloId(id);
   const user = await sesioniIm();
   const sql = getSql();
-  // Një SELECT: vendet dhe kërkesat lexohen nga e njëjta pamje e databazës.
   const rows = await sql`
     SELECT u.id, u.vende,
       CASE WHEN u.shofer_id = ${user.id} AND p.roli = 'shofer' THEN 'shofer'
@@ -49,6 +48,9 @@ export async function lexoGjendjen(id: string): Promise<GjendjaUdhetimit> {
 
 export async function ndryshoGjendjen(id: string, veprimi: "kerko" | "prano", kerkesaId?: string) {
   kontrolloId(id);
+  if (veprimi !== "kerko" && veprimi !== "prano") {
+    throw new GabimGjendjeje(400, "Veprim i pavlefshëm. Rilexo udhëtimin dhe provo sërish.");
+  }
   const user = await sesioniIm();
   const sql = getSql();
   let kodi: string;
@@ -64,7 +66,9 @@ export async function ndryshoGjendjen(id: string, veprimi: "kerko" | "prano", ke
     const rows = await sql`SELECT prano_kerkesen(${id}, ${kerkesaId}::bigint, ${user.id}) AS kodi`;
     kodi = String(rows[0].kodi);
   }
-  if (kodi === "ndaluar") throw new GabimGjendjeje(403, "Nuk ke leje për këtë veprim.");
+  if (kodi === "ndaluar") throw new GabimGjendjeje(403, veprimi === "prano"
+    ? "Pranimi kërkon shoferin pronar. Hyr me llogarinë e tij."
+    : "Kërkesa kërkon llogari udhëtari. Hyr me llogarinë përkatëse.");
   if (kodi === "mungon") throw new GabimGjendjeje(404, "Udhëtimi ose kërkesa nuk u gjet.");
   if (kodi === "pa_vende") throw new GabimGjendjeje(409, "Nuk ka vende të lira. Kërkesa nuk u pranua.");
   if (kodi === "pa_shofer") throw new GabimGjendjeje(409, "Udhëtimit duhet t’i caktohet shoferi pronar.");

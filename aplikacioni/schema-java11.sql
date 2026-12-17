@@ -1,4 +1,3 @@
--- Pas schema-java10.sql. Pranimi dhe njoftimi ndajne te njejtin transaksion.
 CREATE TABLE IF NOT EXISTS njoftimet (
   id BIGSERIAL PRIMARY KEY,
   kerkesa_id BIGINT NOT NULL REFERENCES kerkesat(id) ON DELETE CASCADE,

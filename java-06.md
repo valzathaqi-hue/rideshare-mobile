@@ -55,4 +55,4 @@ Në verifikimin e Javës 6 nuk u kryen tri provat me Neon real në shfletues: ri
 
 ## Ndihma nga AI
 
-Përdora AI për përshtatjen e shembullit, shtimin e skedarëve, dokumentimin dhe kontrollet lokale. Provat e izoluara nuk janë deklaruar si provë reale offline me Neon ose si punë e kryer me koleg.
+Përdora AI për kodin PWA, raportin dhe kontrollet automatike lokale.

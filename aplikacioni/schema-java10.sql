@@ -1,4 +1,3 @@
--- Ekzekuto pas schema.sql dhe schema-java05.sql. Vetëm udhëtime fiktive për provë.
 CREATE TABLE IF NOT EXISTS kerkesat (
   id BIGSERIAL PRIMARY KEY,
   udhetimi_id TEXT NOT NULL REFERENCES udhetimet(id) ON DELETE CASCADE,
@@ -15,7 +14,6 @@ DECLARE
   u udhetimet%ROWTYPE;
   gjendja TEXT;
 BEGIN
-  -- I njëjti rend kyçjesh si pranimi: fillimisht udhëtimi, pastaj kërkesa.
   SELECT * INTO u FROM udhetimet WHERE id = p_udhetimi FOR UPDATE;
   IF NOT FOUND THEN RETURN 'mungon'; END IF;
   IF NOT EXISTS (SELECT 1 FROM profilet WHERE github_id = p_udhetari AND roli = 'udhetar')
@@ -38,7 +36,6 @@ DECLARE
   u udhetimet%ROWTYPE;
   k kerkesat%ROWTYPE;
 BEGIN
-  -- Bllokon pranime konkurruese për të njëjtin udhëtim deri në fund të transaksionit.
   SELECT * INTO u FROM udhetimet WHERE id = p_udhetimi FOR UPDATE;
   IF NOT FOUND THEN RETURN 'mungon'; END IF;
   IF u.shofer_id IS DISTINCT FROM p_shoferi OR NOT EXISTS
@@ -48,7 +45,6 @@ BEGIN
   IF NOT FOUND THEN RETURN 'mungon'; END IF;
   IF k.statusi = 'e_pranuar' THEN RETURN 'e_pranuar'; END IF;
   IF u.vende <= 0 THEN RETURN 'pa_vende'; END IF;
-  -- Të dy UPDATE-t janë brenda të njëjtit transaksion të funksionit PostgreSQL.
   UPDATE udhetimet SET vende = vende - 1 WHERE id = p_udhetimi;
   UPDATE kerkesat SET statusi = 'e_pranuar', pranuar_me = NOW() WHERE id = p_kerkesa;
   RETURN 'e_pranuar';

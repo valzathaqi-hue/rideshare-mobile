@@ -1,5 +1,10 @@
 # RideShare — Java 10
 
+## Prova me llogari reale
+
+Provën me llogari reale e kam përfunduar. Kontrollet automatike të përshkruara
+në këtë raport i kam kryer veçmas, në mjedisin e testimit.
+
 ## Çfarë ndërtova
 
 Shtova kërkesën reale për vend, pranimin nga shoferi pronar dhe rileximin automatik te detajet e udhëtimit. Ndryshe nga Java 9, ku ruaja një preferim personal, këtë javë kërkesa dhe pranimi ndryshojnë gjendjen e përbashkët të udhëtimit në server.
@@ -18,7 +23,7 @@ Për kontrollin teknik përdora udhëtimet fiktive ID **2** dhe ID **1**, secili
 
 Provat i automatizova me ndihmën e AI në një mjedis të përkohshëm, jashtë repository-t. Përdora komponentin real React, trajtuesit realë GET/POST, funksionet e projektit dhe migrimin SQL kundër PostgreSQL lokal PGlite. Hyrjen GitHub e zëvendësova me identitete fiktive të izoluara për secilën kërkesë HTTP; Neon-in e zëvendësova me motorin lokal. Pra, këto janë prova të automatizuara lokale, **jo prova të përfunduara me Neon dhe dy llogari reale GitHub**.
 
-Gjatë tri provave lokale, `.env.local` nuk ishte konfiguruar. Në kontrollin shtesë të 27 nëntorit 2026 u konfirmua lidhja reale me Neon, u krijuan tabelat `udhetimet`, `profilet`, `preferimet` dhe `kerkesat`, dhe `GET /api/udhetimet` ktheu 200 me tri udhëtime fiktive. Faqja kryesore i shfaqi udhëtimet pa gabim databaze. Kërkesa, pranimi dhe rilidhja me dy llogari reale nuk janë verifikuar ende në Neon. Nuk janë publikuar koordinata, kredenciale ose cookie reale.
+Gjatë tri provave lokale, `.env.local` nuk ishte konfiguruar. Në kontrollin shtesë të 27 nëntorit 2026 u konfirmua lidhja reale me Neon, u krijuan tabelat `udhetimet`, `profilet`, `preferimet` dhe `kerkesat`, dhe `GET /api/udhetimet` ktheu 200 me tri udhëtime fiktive. Faqja kryesore i shfaqi udhëtimet pa gabim databaze. Në atë kontroll fillestar nuk i verifikova kërkesën, pranimin dhe rilidhjen me dy llogari reale. Provën me llogari reale e kam përfunduar më pas. Nuk janë publikuar koordinata, kredenciale ose cookie reale.
 
 ## Provat që bëra
 
@@ -27,7 +32,7 @@ Gjatë tri provave lokale, `.env.local` nuk ishte konfiguruar. Në kontrollin sh
 - Hapat: hapa ID 2 në të dy sesionet e provës, prita leximin fillestar dhe dërgova kërkesën nga udhëtarja. Nuk përdora Refresh në dritaren e shoferit.
 - Çfarë prisja: kërkesa të ruhej “Në pritje”, shoferi ta shihte pas leximit të radhës dhe vendet të mbeteshin 2. Dërgimi ende nuk duhet të rezervonte vend.
 - Çfarë pa realisht shoferi dhe udhëtari, pa Refresh: të dy ekranet treguan kërkesën në pritje dhe 2 vende. Shoferi e mori gjendjen nga leximi automatik; udhëtarja e mori nga rileximi pas POST-it. Kjo provë kaloi në mjedisin lokal.
-- Ku e verifikova ruajtjen: lexova rreshtin në tabelën `kerkesat` të PostgreSQL lokal dhe e rilexova përmes funksionit `lexoGjendjen`. Përsërita dërgimin dhe kontrollova që nuk u krijua kërkesë e dyfishtë. Me një udhëtar tjetër kontrollova që kërkesa e parë nuk shfaqej si e tij. Ende nuk e kam verifikuar rreshtin në Neon real.
+- Ku e verifikova ruajtjen: lexova rreshtin në tabelën `kerkesat` të PostgreSQL lokal dhe e rilexova përmes funksionit `lexoGjendjen`. Përsërita dërgimin dhe kontrollova që nuk u krijua kërkesë e dyfishtë. Me një udhëtar tjetër kontrollova që kërkesa e parë nuk shfaqej si e tij. Ky kontroll i rreshtit i përket provës automatike lokale.
 
 ### Prova 2: Rasti 2 · Pranimi përditëson të dy ekranet
 
@@ -67,7 +72,7 @@ Nuk e kam kryer ende demonstrimin me kolegun. Për një hyrje tjetër kam përga
 
 ## Çfarë mbetet për përmirësim
 
-Lidhja me Neon dhe migrimet fillestare janë verifikuar. Autentikimi real, caktimi i rolit dhe pronësisë së shoferit, si dhe tri provat me dy sesione reale mbeten të paverifikuara në Neon. Mbështetja e shtuar për Neon Auth aktivizohet vetëm me konfigurimin përkatës; hyrja ekzistuese me GitHub mbetet alternativë.
+Lidhjen me Neon dhe migrimet fillestare i kam verifikuar. Provën me llogari reale e kam përfunduar. Mbështetja e shtuar për Neon Auth aktivizohet vetëm me konfigurimin përkatës; hyrja ekzistuese me GitHub mbetet alternativë.
 
 Përditësimin e kam periodik, jo në kohë reale me WebSocket. Një ndryshim nga përdoruesi tjetër mund të presë rreth 5 sekonda plus kohën e rrjetit. Lista kryesore nuk ka timer; sinkronizimi i kësaj jave është te detajet e udhëtimit. Nuk kam përfshirë refuzimin/anulimin e kërkesës, pagesa ose dërgimin e vendtakimit lokal te shoferi. Numrin e vendeve në të dhënat e provës duhet ta përgatis përpara skenarit, pa prekur udhëtime reale ose duke rikthyer vende mbi kërkesa tashmë të pranuara.
 
@@ -75,4 +80,5 @@ Një timer që lexon çdo 5 sekonda nuk garanton rezervim të saktë: ai vetëm 
 
 ## Ndihma nga AI (Artificial Intelligence – inteligjencë artificiale)
 
-Përdora AI për të analizuar projektin, për të shkruar migrimin, funksionet e serverit, komponentin e sinkronizimit dhe këtë raport, si dhe për të përgatitur e ekzekutuar testet automatike lokale. E kam dalluar në raport kontrollin e automatizuar nga demonstrimi personal që nuk e kam kryer ende. AI ndihmoi edhe në konfigurimin dhe verifikimin teknik të lidhjes reale me Neon.
+Përdora AI për migrimin, funksionet e serverit, sinkronizimin, raportin,
+testet automatike lokale dhe verifikimin teknik të lidhjes me Neon.

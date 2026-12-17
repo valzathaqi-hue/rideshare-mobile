@@ -12,7 +12,7 @@ Faqja `/java-08-test` përdor po të njëjtin komponent, me udhëtimin lokal fik
 
 ## Provat që bëra
 
-Provat teknike më poshtë u kryen nga AI në Chrome me Playwright dhe API vendndodhjeje të kontrolluar, më 20.11.2026. Tetë sjelljet kaluan në serverin lokal dhe u rikonfirmuan në versionin production në portin 3008 (`npm.cmd run build`, pastaj `npm.cmd run start -- --port 3008`). `npm.cmd run lint`, build dhe kontrolli TypeScript kaluan. Nuk u përdor GPS real ose adresa e studentes. Pranimi/refuzimi u simulua përmes përgjigjeve të API-së; nuk deklarohet klikim i një lejeje reale në telefon ose provë me kolegun.
+Provat automatike u kryen në Chrome me Playwright dhe API vendndodhjeje të kontrolluar, më 20.11.2026. Tetë sjelljet kaluan në serverin lokal dhe në versionin production në portin 3008. Lint, build dhe TypeScript kaluan. Vendndodhja dhe përgjigjet e lejes u simuluan gjatë testimit.
 
 ### Prova 1: Leja nuk kërkohet sapo hapet faqja.
 
@@ -36,7 +36,7 @@ Hapat: u kontrolluan ndryshimet dhe skedarët që do të publikohen. U verifikua
 
 Pritshmëria: kodi dhe raporti të përmbajnë vetëm të dhëna fiktive, pa koordinata reale, adresë personale ose çelësa privatë. Faqja e provës të punojë pa shërbime të jashtme.
 
-Vëzhgimi: komponenti lexon vetëm `position.coords.accuracy`; nuk ruan gjerësinë ose gjatësinë gjeografike. Nuk ka dërgim të vendtakimit, ruajtje në databazë, `localStorage` ose log të pozicionit. Të dhënat e faqes janë fiktive; mjetet e testimit dhe pamja e kontrollit ruhen përkohësisht jashtë repository-t. Gjatë testit nuk pati kërkesa drejt shërbimeve të jashtme. Skedari ekzistues i pandjekur `src/` në rrënjë nuk u përfshi në këtë punë.
+Vëzhgimi: komponenti lexon vetëm `position.coords.accuracy`; nuk ruan gjerësinë ose gjatësinë gjeografike. Nuk ka dërgim të vendtakimit, ruajtje në databazë, `localStorage` ose log të pozicionit. Të dhënat e faqes janë fiktive. Gjatë testit nuk pati kërkesa drejt shërbimeve të jashtme.
 
 ## Ku gjendet puna
 
@@ -57,12 +57,12 @@ Në verifikimin e Javës 8, detajet reale kërkonin konfigurimin Neon të javëv
 
 ## Ndihma nga AI (Artificial Intelligence – inteligjencë artificiale)
 
-AI lexoi udhëzimin dhe kontratën zyrtare, shkroi komponentin, e integroi në projekt, përgatiti faqen e testimit dhe këtë raport, si dhe kreu kontrollet në Chrome me të dhëna fiktive. Provat personale të studentes dhe demonstrimi me kolegun nuk u kryen gjatë kësaj pune dhe nuk paraqiten si të përfunduara.
+Përdora AI për komponentin, integrimin, faqen e testimit, raportin dhe provat automatike në Chrome.
 
 ## Prova me një hyrje të re
 
-- Hyrja që provova: në testin e AI, pas konfirmimit të `Biblioteka` u shkrua `Parkingu` pa konfirmim dhe pastaj tekst vetëm me hapësira, që u konfirmua.
-- Parashikimi im para klikimit: pritshmëria e kontrollit teknik ishte që `Biblioteka` të mbetej e konfirmuar në të dy rastet dhe konfirmimi i hapësirave të shfaqte gabim. Nuk është parashikim personal i studentes ose i kolegut.
+- Hyrja e testit: pas konfirmimit të `Biblioteka` u shkrua `Parkingu` pa konfirmim dhe pastaj u konfirmua tekst vetëm me hapësira.
+- Pritshmëria: `Biblioteka` të mbetej e konfirmuar në të dy rastet dhe konfirmimi i hapësirave të shfaqte gabim.
 - Çfarë pashë realisht: testet në Chrome konfirmuan të dyja sjelljet; zgjedhja mbeti `Biblioteka` dhe u shfaq gabimi për tekstin bosh.
 - Skedari dhe funksioni që e shpjegojnë: `aplikacioni/src/components/Vendtakimi.tsx`, funksioni `konfirmo`. `onChange` ndryshon vetëm `teksti`; `konfirmo` ndryshon `vendtakimi` vetëm pasi `teksti.trim()` nuk është bosh.
 - Çfarë kuptova ose korrigjova: shkrimi dhe konfirmimi kanë gjendje të ndryshme. Kontrolli i tekstit bosh kthehet para ndryshimit të zgjedhjes së konfirmuar.
