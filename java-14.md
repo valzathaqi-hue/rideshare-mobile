@@ -83,8 +83,8 @@ ndryshuan raportin dhe provat, jo aplikacionin e testuar.
 Pas deployment-it, më 17 dhjetor 2026 në 10:35 CET, kontrollova adresat pa
 sesion hyrjeje: faqja kryesore ktheu 200, manifesti 200 dhe favicon-i 200.
 Faqja ende shfaqi gabimin e databazës dhe `/api/udhetimet` ktheu 503.
-Prandaj build-in dhe publikimin i kam përfunduar, por demonstrimin funksional
-publik ende nuk e kam përfunduar. Rezultatet janë te
+Këto ishin rezultatet para korrigjimit të databazës. Prova në telefon me dy
+llogari mbetet e veçantë nga ky kontroll HTTP. Rezultatet fillestare janë te
 [provat/java14/publikimi.json](provat/java14/publikimi.json).
 
 Në kontrollin fillestar, versioni publik ishte commit-i
@@ -95,6 +95,21 @@ shtova sekretin që mungonte, `NEON_AUTH_COOKIE_SECRET`. Databaza e integrimit
 Vercel është `neon-coquelicot-blanket`, ndërsa provat lokale përdorin projektin
 `rideshare-mobile`. Hapja e databazës së integrimit kërkoi verifikim me email
 për lidhjen e llogarisë Neon me VercelMarketplace; kontrolli u ndal në atë hap.
+
+Më 17 dhjetor 2026 e korrigjova databazën publike. Në projektin
+`neon-coquelicot-blanket`, dega `main`, mungonin tabelat e RideShare;
+ekzistonte vetëm tabela demonstrative `playing_with_neon`.
+I provova fillimisht 19 komandat e skemave në degën e veçuar
+`java14-schema-check-20261217`, pastaj i zbatova në një transaksion në `main`.
+U krijuan tabelat `udhetimet`, `profilet`, `preferimet`, `kerkesat`, `njoftimet`,
+funksionet e kërkesës e pranimit dhe tri udhëtimet fiktive. Tabela demonstrative
+mbeti e paprekur. Skedari i bashkuar është `aplikacioni/schema-java14-setup.sql`.
+
+Pas korrigjimit, API-ja `/api/udhetimet` ktheu **200 me tri udhëtime**.
+Faqja kryesore, `/udhetimi/2` dhe `/panel` kthyen 200 pa gabimin e databazës;
+paneli shfaqi formularin e hyrjes. Manifesti u shërbye me sukses.
+Rezultatet e reja janë te
+[provat/java14/databaza-publike.json](provat/java14/databaza-publike.json).
 
 Demonstrimin e këtij versioni në telefon fizik, me dy llogari dhe rilexim pas
 pranimit, ende nuk e kam regjistruar. Provat me llogari reale të javëve të
@@ -128,7 +143,8 @@ Testet automatike nuk provojnë hyrjen reale OAuth ose përdorimin në telefon
 fizik. Testimi me gabim u bë vetëm në degën e izoluar dhe u anulua plotësisht.
 Demonstrimin publik do ta quaj të përfunduar pasi të verifikoj deployment-in
 e versionit të testuar, lidhjen me databazën dhe dy sesionet në telefon.
-Deployment-in e verifikova; mbeten lidhja me databazën dhe prova në telefon.
+Deployment-in dhe lidhjen me databazën i verifikova; mbetet prova në telefon
+me dy llogari për kërkesën, pranimin dhe rileximin pas rifreskimit.
 Issue-n e dorëzimit dhe përgjigjen e kontrollit automatik të Javës 14 ende
 nuk i kam përfunduar.
 

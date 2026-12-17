@@ -9,6 +9,10 @@ pa leje. Testet përdorin API-në reale, serverin Next.js production dhe një de
 të veçuar Neon. Identitetet e testeve janë fiktive, me sesione NextAuth të
 nënshkruara. Rezultatet dhe kufizimet i kam shënuar te [java-14.md](java-14.md).
 
+Databazën publike e përgatita me `aplikacioni/schema-java14-setup.sql`, pasi
+e provova në një degë të veçuar. API-ja publike tani kthen 200 dhe tri udhëtime;
+kontrolli është te [provat/java14/databaza-publike.json](provat/java14/databaza-publike.json).
+
 Nga rrënja e repository-t:
 
 ```bash

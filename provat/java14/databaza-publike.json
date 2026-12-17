@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-17T17:23:43.370Z",
+  "project": "fragrant-cloud-69859155",
+  "branch": "main",
+  "branchId": "br-bitter-thunder-bcwc0n0e",
+  "schemaTestBranch": "java14-schema-check-20261217",
+  "migrationStatements": 19,
+  "/api/udhetimet": {
+    "status": 200,
+    "tripsCount": 3,
+    "trips": [
+      {
+        "id": "1",
+        "nisja": "Prishtinë",
+        "destinacioni": "AAB",
+        "ora": "08:00",
+        "vendtakimi": "Stacioni i autobusëve",
+        "vende": 2
+      },
+      {
+        "id": "2",
+        "nisja": "Fushë Kosovë",
+        "destinacioni": "AAB",
+        "ora": "08:15",
+        "vendtakimi": "Te stacioni kryesor",
+        "vende": 1
+      },
+      {
+        "id": "3",
+        "nisja": "Lipjan",
+        "destinacioni": "AAB",
+        "ora": "07:45",
+        "vendtakimi": "Qendra e qytetit",
+        "vende": 0
+      }
+    ]
+  },
+  "/": {
+    "status": 200,
+    "databaseError": false
+  },
+  "/udhetimi/2": {
+    "status": 200,
+    "databaseError": false
+  },
+  "/panel": {
+    "status": 200,
+    "databaseError": false,
+    "signInForm": true
+  },
+  "/manifest.webmanifest": {
+    "status": 200,
+    "name": "RideShare AAB"
+  }
+}
