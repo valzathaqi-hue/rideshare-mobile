@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-17T09:31:12.672Z",
+  "codeCommit": "8412adcd7864473128e88851c5f4e657e465f0be",
+  "applicationTree": "1325641d42f27db658f709e65cdc26abff0fd28e",
+  "next": "16.5.3",
+  "node": "v24.15.0",
+  "bundler": "webpack",
+  "compiler": "official SWC WebAssembly fallback on Windows",
+  "build": {
+    "command": "npm run build",
+    "exitCode": 0,
+    "id": "sk8mFK8iSSIbi8pkpRtXU"
+  },
+  "tests": {
+    "command": "npm test",
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "manifest": true,
+    "favicon": true
+  },
+  "mutation": {
+    "command": "npm run test:mutation",
+    "detected": true,
+    "rolledBack": true
+  },
+  "lint": {
+    "command": "npm run lint",
+    "exitCode": 0
+  },
+  "npmAuditVulnerabilities": 0,
+  "lockfileSha256": "07fb35d97912d022eac60801f3ed7c16b87d3642c9617601afb0112d55046038"
+}

@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-17T09:07:17.901Z",
+  "date": "2026-12-17T09:29:53.094Z",
   "branch": "java-12-pranimi-test",
   "environment": "Next.js production, Neon PostgreSQL, fictional signed NextAuth sessions",
   "cases": [
     {
       "case": 1,
-      "trip": "W14-1797498437900-U1",
-      "request": "17",
+      "trip": "W14-1797499793094-U1",
+      "request": "26",
       "before": {
         "vende": 1,
         "kerkesat": [
           {
-            "id": "17",
+            "id": "26",
             "statusi": "ne_pritje",
             "pranuar_me": null
           }
@@ -27,9 +27,9 @@
         "vende": 0,
         "kerkesat": [
           {
-            "id": "17",
+            "id": "26",
             "statusi": "e_pranuar",
-            "pranuar_me": "2026-12-17T09:07:24.085135+00:00"
+            "pranuar_me": "2026-12-17T09:30:07.433147+00:00"
           }
         ]
       },
@@ -37,19 +37,19 @@
     },
     {
       "case": 2,
-      "trip": "W14-1797498437900-U2",
-      "firstRequest": "18",
-      "request": "19",
+      "trip": "W14-1797499793094-U2",
+      "firstRequest": "27",
+      "request": "28",
       "before": {
         "vende": 0,
         "kerkesat": [
           {
-            "id": "18",
+            "id": "27",
             "statusi": "e_pranuar",
-            "pranuar_me": "2026-12-17T09:07:25.848304+00:00"
+            "pranuar_me": "2026-12-17T09:30:09.320407+00:00"
           },
           {
-            "id": "19",
+            "id": "28",
             "statusi": "ne_pritje",
             "pranuar_me": null
           }
@@ -65,12 +65,12 @@
         "vende": 0,
         "kerkesat": [
           {
-            "id": "18",
+            "id": "27",
             "statusi": "e_pranuar",
-            "pranuar_me": "2026-12-17T09:07:25.848304+00:00"
+            "pranuar_me": "2026-12-17T09:30:09.320407+00:00"
           },
           {
-            "id": "19",
+            "id": "28",
             "statusi": "ne_pritje",
             "pranuar_me": null
           }
@@ -79,14 +79,14 @@
     },
     {
       "case": 3,
-      "trip": "W14-1797498437900-U3",
-      "otherTrip": "W14-1797498437900-U9",
-      "request": "20",
+      "trip": "W14-1797499793094-U3",
+      "otherTrip": "W14-1797499793094-U9",
+      "request": "29",
       "before": {
         "vende": 1,
         "kerkesat": [
           {
-            "id": "20",
+            "id": "29",
             "statusi": "ne_pritje",
             "pranuar_me": null
           }
@@ -102,7 +102,7 @@
         "vende": 1,
         "kerkesat": [
           {
-            "id": "20",
+            "id": "29",
             "statusi": "ne_pritje",
             "pranuar_me": null
           }

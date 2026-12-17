@@ -52,11 +52,21 @@ Transaksioni u anulua dhe kontrollova që funksioni origjinal u rikthye dhe
 udhëtimi i asaj prove nuk mbeti në databazë. Variantin me gabim nuk e publikova.
 
 Versioni i kodit të kontrolluar është
-`9e09cb699dd62e9b4658f45c349af5421c9e26bf`. Vendimin për kontrollin para
+`8412adcd7864473128e88851c5f4e657e465f0be`. Vendimin për kontrollin para
 publikimit e mora nga rezultatet lokale; nuk kam shtuar CI që pretendon
 ekzekutimin e këtyre testeve pa konfigurimin privat të degës test.
 Rezultatet janë te [provat/java14/rezultatet.json](provat/java14/rezultatet.json)
 dhe [provat/java14/mutation.json](provat/java14/mutation.json).
+Përmbledhjen e versionit, build-it dhe kontrolleve e ruajta te
+[provat/java14/verifikimi.json](provat/java14/verifikimi.json).
+
+Ndërtimin përfundimtar e bëra me Next.js 16.5.3 dhe Webpack. Windows bllokoi
+modulin binar SWC, ndaj përdora fallback-un zyrtar WebAssembly. Webpack zbuloi
+edhe një gabim të loader-it të metadata-ve me apostrofin në shtegun lokal.
+Manifestin dhe favicon-in i kalova te `public/`, me lidhjet përkatëse në layout.
+Testet verifikuan `/manifest.webmanifest`, emrin RideShare AAB, `/favicon.ico`
+dhe lidhjen e manifestit në faqen kryesore. Build-i, lint-i, prova e gabimit
+dhe tri testet përfunduan me sukses pas këtyre korrigjimeve.
 
 ## Prova 2 — Demonstrimi publik
 
@@ -94,11 +104,11 @@ vetëm emrat e variablave.
 
 ## Kufizimet dhe hapi i ardhshëm
 
-Pas `npm audit fix --ignore-scripts` u korrigjuan varësitë e pajtueshme,
-përfshirë paralajmërimin kritik për `cross-spawn`. Audit-i mbeti me një
-paralajmërim të nivelit moderate për Next.js 16.4.2; përditësimin e framework-ut
-jashtë versionit të caktuar nuk e përfshiva në këtë javë. Pas ndryshimit të
-lockfile-it i përsërita build-in, tri testet dhe lint-in me sukses.
+Pas `npm audit fix --ignore-scripts` korrigjova varësitë e pajtueshme,
+përfshirë paralajmërimin kritik për `cross-spawn`. Një ekzekutim i build-it
+me Next.js 16.4.2 u ndal nga kontrolli i sigurisë. Përditësova Next.js dhe
+`eslint-config-next` në 16.5.3; instalimi përfundoi me 0 dobësi të raportuara
+nga npm. Lockfile-i ruan versionet e përditësuara.
 
 Testet automatike nuk provojnë hyrjen reale OAuth ose përdorimin në telefon
 fizik. Testimi me gabim u bë vetëm në degën e izoluar dhe u anulua plotësisht.
