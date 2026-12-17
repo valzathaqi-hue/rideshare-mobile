@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-17T08:59:18.072Z",
+  "branch": "java-12-pranimi-test",
+  "environment": "Next.js production, Neon PostgreSQL, fictional signed NextAuth sessions",
+  "cases": [
+    {
+      "case": 1,
+      "trip": "W14-1797497958072-U1",
+      "request": "13",
+      "before": {
+        "vende": 1,
+        "kerkesat": [
+          {
+            "id": "13",
+            "statusi": "ne_pritje",
+            "pranuar_me": null
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "mesazh": "Pranimi u ruajt. Po rilexojmë gjendjen."
+        }
+      },
+      "after": {
+        "vende": 0,
+        "kerkesat": [
+          {
+            "id": "13",
+            "statusi": "e_pranuar",
+            "pranuar_me": "2026-12-17T08:59:28.081307+00:00"
+          }
+        ]
+      },
+      "bothSessionsReread": true
+    },
+    {
+      "case": 2,
+      "trip": "W14-1797497958072-U2",
+      "firstRequest": "14",
+      "request": "15",
+      "before": {
+        "vende": 0,
+        "kerkesat": [
+          {
+            "id": "14",
+            "statusi": "e_pranuar",
+            "pranuar_me": "2026-12-17T08:59:31.613562+00:00"
+          },
+          {
+            "id": "15",
+            "statusi": "ne_pritje",
+            "pranuar_me": null
+          }
+        ]
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "error": "Nuk ka vende të lira. Kërkesa nuk u pranua."
+        }
+      },
+      "after": {
+        "vende": 0,
+        "kerkesat": [
+          {
+            "id": "14",
+            "statusi": "e_pranuar",
+            "pranuar_me": "2026-12-17T08:59:31.613562+00:00"
+          },
+          {
+            "id": "15",
+            "statusi": "ne_pritje",
+            "pranuar_me": null
+          }
+        ]
+      }
+    },
+    {
+      "case": 3,
+      "trip": "W14-1797497958072-U3",
+      "otherTrip": "W14-1797497958072-U9",
+      "request": "16",
+      "before": {
+        "vende": 1,
+        "kerkesat": [
+          {
+            "id": "16",
+            "statusi": "ne_pritje",
+            "pranuar_me": null
+          }
+        ]
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "error": "Pranimi kërkon shoferin pronar. Hyr me llogarinë e tij."
+        }
+      },
+      "after": {
+        "vende": 1,
+        "kerkesat": [
+          {
+            "id": "16",
+            "statusi": "ne_pritje",
+            "pranuar_me": null
+          }
+        ]
+      }
+    }
+  ]
+}
